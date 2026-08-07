@@ -6,11 +6,8 @@ import com.glamardor.roleplayersdice.gui.LivePreview;
 import com.glamardor.roleplayersdice.gui.PreviewLoop;
 import com.glamardor.roleplayersdice.roll.ChatInterceptor;
 import com.glamardor.roleplayersdice.roll.DamageWatch;
-import com.glamardor.roleplayersdice.roll.DiceRoll;
 import com.glamardor.roleplayersdice.roll.PendingCommands;
 import com.glamardor.roleplayersdice.roll.RollDirector;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -24,7 +21,6 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
 /** Wires the mod up. Everything it does is client side; the server is never told it exists. */
@@ -92,31 +88,8 @@ public class RoleplayersDiceClient implements ClientModInitializer {
 					RollDirector.demo();
 					return 1;
 				}))
-				.then(literal("other")
-						.then(argument("roll", IntegerArgumentType.integer())
-								.then(argument("outOf", IntegerArgumentType.integer(1))
-										.then(argument("name", StringArgumentType.greedyString())
-												.executes(context -> {
-													RollDirector.rehearse(
-															IntegerArgumentType.getInteger(context, "roll"),
-															IntegerArgumentType.getInteger(context, "outOf"),
-															StringArgumentType.getString(context, "name"));
-													return 1;
-												})))))
 				.then(literal("on").executes(context -> setEnabled(context.getSource(), true)))
-				.then(literal("off").executes(context -> setEnabled(context.getSource(), false)))
-				.then(literal("test")
-						.then(argument("roll", IntegerArgumentType.integer())
-								.then(argument("outOf", IntegerArgumentType.integer(1))
-										.executes(context -> test(context.getSource(),
-												IntegerArgumentType.getInteger(context, "roll"),
-												IntegerArgumentType.getInteger(context, "outOf"),
-												""))
-										.then(argument("about", StringArgumentType.greedyString())
-												.executes(context -> test(context.getSource(),
-														IntegerArgumentType.getInteger(context, "roll"),
-														IntegerArgumentType.getInteger(context, "outOf"),
-														StringArgumentType.getString(context, "about")))))));
+				.then(literal("off").executes(context -> setEnabled(context.getSource(), false)));
 	}
 
 	private static int openSettings(FabricClientCommandSource source) {
@@ -138,14 +111,6 @@ public class RoleplayersDiceClient implements ClientModInitializer {
 		source.sendFeedback(Text.translatable(enabled
 				? "roleplayersdice.command.on"
 				: "roleplayersdice.command.off"));
-		return 1;
-	}
-
-	/** Throws a die with a number of your choosing, for setting the thing up without a server. */
-	private static int test(FabricClientCommandSource source, int roll, int outOf, String about) {
-		MinecraftClient client = MinecraftClient.getInstance();
-		RollDirector.enqueue(DiceRoll.of(roll, outOf, RollDirector.playerName(), about, null, true,
-				client.player == null ? null : client.player.getUuid()));
 		return 1;
 	}
 }

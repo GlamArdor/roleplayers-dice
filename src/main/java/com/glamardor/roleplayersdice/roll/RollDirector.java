@@ -250,24 +250,6 @@ public final class RollDirector {
 	}
 
 	/**
-	 * Somebody else's roll, invented, so that what other people's rolls look like can be seen
-	 * without waiting for other people to roll.
-	 *
-	 * <p>The uuid is made from the name, which is not that player's real one and is not meant to be:
-	 * it is stable, so the same name always comes back the same colour, and different names come back
-	 * different, which is the thing being looked at.
-	 */
-	public static void rehearse(int rolled, int max, String name) {
-		current = null;
-		QUEUE.clear();
-		nextAllowedAt = 0L;
-		java.util.UUID pretend = java.util.UUID.nameUUIDFromBytes(
-				name.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-		enqueue(DiceRoll.rehearsal(rolled, max, name,
-				Text.translatable("roleplayersdice.demo.flavor").getString(), pretend));
-	}
-
-	/**
 	 * Throws a die that answers to nothing, for the settings screen.
 	 *
 	 * <p>Nothing is held back and nothing is printed afterwards – it exists so the sliders can be

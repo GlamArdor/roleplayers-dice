@@ -4,6 +4,8 @@ A client side Fabric mod that turns a roll on a roleplay server into a scene out
 
 One jar for **1.20.5 – 1.21.11**, fourteen versions of the game.
 
+![a twenty sided die glowing gold on a critical success, the verdict written under it](gallery/2-critical-success.png)
+
 ## How it works
 
 A player types `/dice 20 strength of the blow`. The command goes to the server exactly as typed – the mod does not intercept it or rewrite it, it only notes that it went and out of what. The server answers with a line like
@@ -18,6 +20,8 @@ The mod recognises it by a pattern, takes it out of the chat, queues it and show
 2. A click throws it. **Holding** the button instead puts the die in your hand: the camera freezes, a pointer appears, and the die follows it a moment late – that gap is the weight of the thing. The same gap tips it over: as it is hauled about the die leans into the direction it is going, the leading face turning away from the camera and the trailing one coming into view, and a sideways jerk banks it over like a tower as well. The lean hangs on a spring, so a hand that stops dead leaves the die rocking rather than snapping upright. Let go and it flies where the hand was going, and the harder it was going the further it goes: the direction picks the axis it turns about, the speed picks how many times it goes over, and the die carries on that way for a moment before coming back to the middle. The camera does not move at all, so from the outside a player throwing a die stands still instead of jerking their head at nothing. It tumbles about a random axis, slows, and over the last third of the throw is guided onto the face it has to land on – so what comes up is precisely the number the server sent, standing upright rather than at some random angle. While it is in the air you can hear it roll: not a drone but a run of knocks, thinning out as it slows, because that is what a rolling die sounds like.
 3. It lands where it was thrown: a knock, and the number large on the face – but only the number so far. The colour of the result, the glow, the flash and the sound of the outcome are one event with the words, and that event waits until the die has come to rest. The die holds still long enough for the number to be read, walks back to the middle unhurried, and only once it has properly stopped does the verdict arrive – **critical failure / failure / success / critical success** – and the line "13 out of 20" with it. That order matters: words that appear and then travel across the screen after the die read as a mistake. You can throw it anywhere: the pointer goes over the whole screen, and the die is allowed everything except hanging off the edge. The name and what the roll is for never move.
 4. The die fades, and the line it was standing in for goes back into the chat in its original form, with every colour, hover and clickable piece intact.
+
+![a die waiting to be thrown over a roleplay conversation in the chat](gallery/1-waiting.png)
 
 Every player's die is their own colour, worked out from their UUID – exactly the colour the Voice Subtitles mod gives their speech. Whoever speaks in pale green throws pale green dice, and on a square where ten people are rolling that is clearer than any heading. When the server does not say whose roll it is, two colours are left: bone for your own and blue grey for everybody else's, both configurable.
 
@@ -64,6 +68,8 @@ Five things worth knowing before writing your own:
 - **Typed into the settings screen, backslashes go in once**: `\[\s*(\d+)`. Editing `config/roleplayers_dice.json` by hand, JSON wants them doubled: `"\\[\\s*(\\d+)"`. A pattern that does not compile is quietly replaced by the default, so a typo cannot take the chat down with it.
 
 Then roll once. If the die appears, the pattern found the line; if the result goes into the chat as it always did, it did not.
+
+![somebody else's roll, small and off to the side of the screen](gallery/5-someone-else.png)
 
 ## The name and what the roll is for
 
@@ -115,6 +121,8 @@ java -Drpdice.glow=0 -Drpdice.edges=0 -cp build/tools-perf PerfCheck
 
 The die does not have to hang in the middle of the screen: the horizontal and vertical offsets move the whole scene anywhere, a corner included.
 
+![the settings screen, transparent, with a die throwing itself behind it](gallery/6-settings.png)
+
 `/roleplayersdice`, or Mod Menu. The screen is transparent, the die behind it throws itself while the settings are open, and it changes as the settings are edited. There is a Cloth Config version (one list, categories down the side, one search) and a built in one for when Cloth is not installed.
 
 Commands:
@@ -122,8 +130,6 @@ Commands:
 ```
 /roleplayersdice              open the settings
 /roleplayersdice demo         throw an example
-/roleplayersdice test 13 20 strength of the blow
-/roleplayersdice other 18 20 Kara
 /roleplayersdice on | off
 ```
 

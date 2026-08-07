@@ -46,6 +46,11 @@ if (project.hasProperty("quickPlay")) {
 		runs {
 			client {
 				programArgs("--quickPlaySingleplayer", project.property("quickPlay").toString())
+				// The name over the die is whatever the client is called, and "Player123" over a
+				// roleplay die is not a screenshot anybody wants to look at.
+				if (project.hasProperty("playerName")) {
+					programArgs("--username", project.property("playerName").toString())
+				}
 			}
 		}
 	}
