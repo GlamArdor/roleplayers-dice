@@ -104,10 +104,13 @@ public class DiceConfig {
 	 * How the printed result is recognised, as a regular expression with two capture groups: the
 	 * number rolled and the size of the die.
 	 *
-	 * <p>The default reads {@code [13 из 20]} and {@code [13 of 20]} and {@code [13/20]}, which is
-	 * the shape every roleplay plugin seems to have converged on.
+	 * <p>The default reads {@code [13 из 20]}, {@code [13 of 20]}, {@code [13 out of 20]} and
+	 * {@code [13/20]}, which is the shape every roleplay plugin seems to have converged on.
+	 * {@code out of} comes before {@code of} in the alternation on purpose: the choices are tried in
+	 * the order they are written, and {@code of} on its own would fail on {@code 13 out of 20} — the
+	 * separator has to begin where the number left off, and there it begins with {@code out}.
 	 */
-	public String resultPattern = "\\[\\s*(-?\\d+)\\s*(?:из|of|/)\\s*(-?\\d+)\\s*]";
+	public String resultPattern = "\\[\\s*(-?\\d+)\\s*(?:из|out\\s+of|of|/)\\s*(-?\\d+)\\s*]";
 
 	/** How long after the command a line may still be its answer. */
 	public int matchWindowMs = 6000;
@@ -288,7 +291,10 @@ public class DiceConfig {
 	 */
 	public int configVersion = 0;
 
-	private static final int CURRENT_VERSION = 1;
+	private static final int CURRENT_VERSION = 2;
+
+	/** The pattern shipped as the default before {@code out of} was added to it. */
+	private static final String PATTERN_V1 = "\\[\\s*(-?\\d+)\\s*(?:из|of|/)\\s*(-?\\d+)\\s*]";
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Path PATH =
@@ -340,6 +346,12 @@ public class DiceConfig {
 	/** Fills in anything a hand-edited or older file left null or out of range. */
 	private void sanitize() {
 		if (configVersion < CURRENT_VERSION) {
+			// A file still carrying the old default gets the new one. Only the untouched default is
+			// replaced: a pattern somebody wrote for their own server is theirs, and a version bump is
+			// no reason to throw it away.
+			if (configVersion < 2 && PATTERN_V1.equals(resultPattern)) {
+				resultPattern = new DiceConfig().resultPattern;
+			}
 			configVersion = CURRENT_VERSION;
 		}
 		if (shape == null) shape = DiceShape.AUTO;

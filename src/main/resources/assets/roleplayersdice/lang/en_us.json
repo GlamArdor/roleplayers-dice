@@ -42,7 +42,7 @@
 	"roleplayersdice.option.commands": "Roll commands",
 	"roleplayersdice.option.commands.tooltip": "Comma separated, without the slash. The command itself is untouched: it goes to the server exactly as typed, and the mod only notes that it went.",
 	"roleplayersdice.option.pattern": "Result pattern",
-	"roleplayersdice.option.pattern.tooltip": "A regular expression with two groups: the number rolled and the size of the die. The default reads [13 of 20], [13 из 20] and [13/20].",
+	"roleplayersdice.option.pattern.tooltip": "A regular expression with two groups: the number rolled and the size of the die. The default reads [13 of 20], [13 out of 20], [13 из 20] and [13/20].",
 	"roleplayersdice.option.match_window": "Answer arrives within",
 	"roleplayersdice.option.match_window.tooltip": "How long after your command a line may still be its answer.",
 	"roleplayersdice.option.require_max_match": "Match the die size",

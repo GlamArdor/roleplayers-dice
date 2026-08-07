@@ -42,7 +42,7 @@
 	"roleplayersdice.option.commands": "Команды броска",
 	"roleplayersdice.option.commands.tooltip": "Через запятую, без слэша. Саму команду мод не трогает: она уходит на сервер ровно так, как набрана, мод лишь замечает, что она ушла.",
 	"roleplayersdice.option.pattern": "Шаблон результата",
-	"roleplayersdice.option.pattern.tooltip": "Регулярное выражение с двумя группами: выпавшее число и размер кубика. По умолчанию читает [13 из 20], [13 of 20] и [13/20].",
+	"roleplayersdice.option.pattern.tooltip": "Регулярное выражение с двумя группами: выпавшее число и размер кубика. По умолчанию читает [13 из 20], [13 of 20], [13 out of 20] и [13/20].",
 	"roleplayersdice.option.match_window": "Ответ приходит в течение",
 	"roleplayersdice.option.match_window.tooltip": "Сколько после вашей команды строка ещё может считаться ответом на неё.",
 	"roleplayersdice.option.require_max_match": "Сверять размер кубика",

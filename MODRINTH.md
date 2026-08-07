@@ -46,6 +46,35 @@ Out of the box it reads `[13 out of 20]`, `[13 of 20]` and `[13/20]`, and answer
 
 `/rpdice demo` throws a die that answers to nothing, so you can set the sliders against the thing they describe. `/rpdice other` shows you what somebody else's roll looks like.
 
+### Teaching it how your server writes a roll
+
+Every plugin words it differently, so the line the mod looks for is a setting: **Result pattern**, a regular expression with **two capture groups — the number that came up first, the size of the die second**. That is the whole contract. The default is
+
+```
+\[\s*(-?\d+)\s*(?:из|out\s+of|of|/)\s*(-?\d+)\s*]
+```
+
+and here is what to write when your server does something else:
+
+| The server prints | Pattern |
+| --- | --- |
+| `Kara persuasion [13 out of 20]` | the default |
+| `Kara persuasion [13/20]` | the default |
+| `Kara rolls 13 (d20)` | `(\d+)\s*\(\s*d(\d+)\s*\)` |
+| `Kara rolled a 13 on a d20` | `rolled a (\d+) on a d(\d+)` |
+| `❰ Kara ❱ 13 ⁄ 20` | `(\d+)\s*[/⁄]\s*(\d+)` |
+| `Kara: 13 (max 20)` | `(\d+)\s*\(max\s*(\d+)\)` |
+
+Five things worth knowing before you write your own:
+
+- **The pattern is searched for, not matched against the whole line.** It only has to turn up somewhere in it.
+- **Start it at the number, not at the start of the line.** Everything in front of the match is taken as the name and what the roll was for, and that is what ends up above the die.
+- **Both numbers have to be in the line.** The size is how the mod knows the roll is answering *your* command rather than somebody else's a second earlier, so a server that prints only the result cannot be followed.
+- **It is already case insensitive**, `из`, `ИЗ` and `Из` alike. No need for `(?i)`.
+- **Typed in the settings screen, backslashes go in once**: `\[\s*(\d+)`. Editing `config/roleplayers_dice.json` by hand, JSON wants them doubled: `"\\[\\s*(\\d+)"`. A pattern that does not compile is quietly ignored in favour of the default, so a typo cannot take the chat down with it.
+
+Then roll once. If the die appears, the pattern found the line; if the roll goes straight into the chat as it always did, it did not.
+
 ## One jar, thirteen versions
 
 **1.20.5 through 1.21.11**, one file. Every pixel is drawn by hand through `DrawContext.fill` — the mod carries its own rasteriser, its own stroke font for the numerals and its own solid geometry — because textures, vertex buffers, render layers and matrices were all rewritten at least twice across that span, and `fill` was not.
