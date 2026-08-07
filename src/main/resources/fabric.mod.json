@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "roleplayersdice",
+	"version": "${version}",
+	"name": "Roleplayer's Dice",
+	"description": "Turns a roleplay server's /dice command into a Baldur's Gate style throw: the result is held out of the chat, a die appears, you click, it tumbles, and the number it lands on is the one the server rolled — with the verdict spelled out underneath. Client side only; the server is never told it exists.",
+	"authors": [
+		"Glam_Ardor"
+	],
+	"contact": {
+		"homepage": "https://codeberg.org/Glam_Ardor/roleplayers-dice",
+		"sources": "https://codeberg.org/Glam_Ardor/roleplayers-dice",
+		"issues": "https://codeberg.org/Glam_Ardor/roleplayers-dice/issues"
+	},
+	"license": "LGPL-3.0-or-later",
+	"icon": "assets/roleplayersdice/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.glamardor.roleplayersdice.RoleplayersDiceClient"
+		],
+		"modmenu": [
+			"com.glamardor.roleplayersdice.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "roleplayersdice.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.15.0",
+		"fabric-api": "*",
+		"minecraft": "${minecraft_range}",
+		"java": ">=21"
+	},
+	"suggests": {
+		"cloth-config": "*",
+		"modmenu": "*"
+	}
+}
