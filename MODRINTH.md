@@ -75,7 +75,7 @@ Five things worth knowing before you write your own:
 
 Then roll once. If the die appears, the pattern found the line; if the roll goes straight into the chat as it always did, it did not.
 
-## One jar, thirteen versions
+## One jar, fourteen versions
 
 **1.20.5 through 1.21.11**, one file. Every pixel is drawn by hand through `DrawContext.fill` — the mod carries its own rasteriser, its own stroke font for the numerals and its own solid geometry — because textures, vertex buffers, render layers and matrices were all rewritten at least twice across that span, and `fill` was not.
 
