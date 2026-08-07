@@ -45,7 +45,7 @@ public class RoleplayersDiceClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			// The animation is driven by the clock, not by ticks, but a tick is what keeps it moving
-			// when the game is not drawing — and what closes out a roll left over from last frame.
+			// when the game is not drawing – and what closes out a roll left over from last frame.
 			RollDirector.advance(RollDirector.now());
 			DamageWatch.tick(client);
 			LivePreview.tick(client);

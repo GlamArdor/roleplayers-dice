@@ -12,12 +12,12 @@ import java.lang.reflect.Method;
  *
  * <p>Reflection, for one narrow and unavoidable reason: {@code DrawContext.drawText} returned the
  * width it had drawn until 1.21.6 and returns nothing after it. Nothing else about the call
- * changed — same arguments, same order, same behaviour — but a return type is part of a method's
+ * changed – same arguments, same order, same behaviour – but a return type is part of a method's
  * signature in bytecode, so a jar compiled against either side cannot call the other. Looking the
  * method up by its arguments instead sidesteps the whole thing.
  *
  * <p>Found once and cached, so this costs an invoke per line of text and nothing else. If it cannot
- * be found at all the mod simply draws no words — the die, the numbers and the chat line all still
+ * be found at all the mod simply draws no words – the die, the numbers and the chat line all still
  * work, since none of them go through the game's text renderer.
  */
 public final class Labels {

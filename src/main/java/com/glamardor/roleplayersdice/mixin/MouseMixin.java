@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Lets the click that throws the die be only that.
  *
- * <p>Taken this early — before the game has turned the button into a key binding — because by the
+ * <p>Taken this early – before the game has turned the button into a key binding – because by the
  * time anything downstream sees it, the swing has already been queued and the block already hit.
  *
  * <p>Only the press is swallowed, never the release. A player who was mining when the die appeared
@@ -25,7 +25,7 @@ public class MouseMixin {
 	/**
 	 * Optional, because this method's arguments changed at 1.21.9: the button and its modifiers are
 	 * one object there instead of two ints. Where this cannot apply, the attack key is watched from
-	 * the client tick instead — the die can still be thrown with a click, the click simply also
+	 * the client tick instead – the die can still be thrown with a click, the click simply also
 	 * reaches the world behind it.
 	 */
 	@Inject(method = "onMouseButton(JIII)V", at = @At("HEAD"), cancellable = true, require = 0)

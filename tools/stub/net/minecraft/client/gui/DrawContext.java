@@ -9,14 +9,14 @@ import java.util.List;
  *
  * <p>Build-time only, and never on the classpath of the mod itself: it exists so the die and the
  * digits can be drawn into an image and looked at without starting Minecraft. What it proves is
- * worth the trick — every pixel the mod puts on screen goes through {@code fill}, so an image drawn
+ * worth the trick – every pixel the mod puts on screen goes through {@code fill}, so an image drawn
  * this way is what the game will show.
  *
  * <p>It also carries a model of what the game does with each rectangle on 1.21.6 and later, taken
  * from the bytecode of {@code GuiRenderState}. Every element added is tested against the ones
  * already in its layer until one of them intersects it, so a picture built out of rectangles that
- * do not overlap costs the square of their number. That is not a detail — it is the difference
- * between the animation running and the animation dropping the game to nine frames a second — and
+ * do not overlap costs the square of their number. That is not a detail – it is the difference
+ * between the animation running and the animation dropping the game to nine frames a second – and
  * it cannot be seen from the rectangle count alone, so it is counted here.
  */
 public class DrawContext {

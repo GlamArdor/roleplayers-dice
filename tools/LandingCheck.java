@@ -8,8 +8,8 @@ import java.util.Random;
 /**
  * Checks the one thing the whole illusion rests on: that the die lands showing the right face.
  *
- * <p>Rebuilds the orientation {@code RollShow} aims at — the winning face turned square on, spun to
- * a random angle around its own centre — and asks whether that face really does end up pointing at
+ * <p>Rebuilds the orientation {@code RollShow} aims at – the winning face turned square on, spun to
+ * a random angle around its own centre – and asks whether that face really does end up pointing at
  * the camera, for every face of every solid. A wrong multiplication order here would land the die
  * on some other number, which is the only bug in this mod nobody could laugh off.
  */

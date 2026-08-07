@@ -188,7 +188,7 @@ public final class Solid {
 			}
 		}
 		// The axes of these three families are not the obvious ones. They are the dual of the
-		// icosahedron written above — each of these points is the centre of one of its faces — and
+		// icosahedron written above – each of these points is the centre of one of its faces – and
 		// getting the cycle wrong produces a dodecahedron that is correct in isolation and turned a
 		// tenth of a turn against the solid it is supposed to describe.
 		float inverse = 1.0f / PHI;

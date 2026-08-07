@@ -31,7 +31,7 @@ import java.util.function.Supplier;
  * The settings screen used when Cloth Config is not installed.
  *
  * <p>Same shape as the Cloth one on purpose: one long list with the section names in it, a search
- * box that looks through all of them at once, nothing hidden behind tabs, and no save button —
+ * box that looks through all of them at once, nothing hidden behind tabs, and no save button –
  * every widget writes straight into the live config as it is dragged, so the die on screen behind
  * it changes while you are still holding the mouse down.
  *
@@ -55,7 +55,7 @@ public class FallbackConfigScreen extends Screen {
 		ConfigScreenMarker.mark(this);
 	}
 
-	/** Leaves the world — and the die being previewed over it — visible. */
+	/** Leaves the world – and the die being previewed over it – visible. */
 	@Override
 	public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
 	}
@@ -236,7 +236,7 @@ public class FallbackConfigScreen extends Screen {
 	// ── Building blocks ──────────────────────────────────────────────────────
 
 	/**
-	 * One section of the list, held back until it is known whether the search left anything in it —
+	 * One section of the list, held back until it is known whether the search left anything in it –
 	 * a heading over nothing is worse than no heading.
 	 */
 	private final class Section {

@@ -5,22 +5,22 @@ import net.minecraft.client.gui.DrawContext;
 /**
  * Draws shapes out of rectangles.
  *
- * <p>Every other way of putting a polygon on screen — a texture, a vertex buffer, a render layer,
- * a matrix — has been rewritten at least twice between 1.20.5 and 1.21.8, and a mod that used one
+ * <p>Every other way of putting a polygon on screen – a texture, a vertex buffer, a render layer,
+ * a matrix – has been rewritten at least twice between 1.20.5 and 1.21.8, and a mod that used one
  * of them would need a separate jar for each. {@code fill} has not changed since long before that
  * range began, so the die is rasterised here, by hand, and the result is a single jar that draws
  * identically everywhere.
  *
  * <p>It is a real rasteriser rather than a stack of rectangles: each row of the shape is sampled at
  * four heights, coverage per pixel is accumulated across those samples, and neighbouring pixels
- * that came out the same are emitted as one rectangle. That is what keeps the edges smooth — the
+ * that came out the same are emitted as one rectangle. That is what keeps the edges smooth – the
  * die turns, so every edge on it is a slope, and a slope drawn in whole pixels crawls.
  *
  * <p>Between {@link #begin} and {@link #flush} nothing is handed to the game at all: shapes are
  * composited into a buffer of this class's own, and only the finished picture is turned into
  * rectangles, merged in both directions. That matters more than it sounds. A rectangle is not free
- * on the other side — the gui renderer builds an object for each one and has to work out how they
- * overlap — and drawing the die shape by shape meant paying for every rectangle of every face, then
+ * on the other side – the gui renderer builds an object for each one and has to work out how they
+ * overlap – and drawing the die shape by shape meant paying for every rectangle of every face, then
  * again for the edges over them, then again for each stroke of each numeral, and again for every
  * ring of the glow, most of which were covered up by the next thing drawn. Compositing first prices
  * the frame by what can be seen rather than by how it was built, which is a tenfold difference and
@@ -38,7 +38,7 @@ public final class Raster {
 	 * How finely the finished picture is graded before equal pixels are merged into a rectangle.
 	 *
 	 * <p>Coarser means fewer rectangles and a cheaper frame; finer means smoother gradients. These
-	 * are as coarse as they can be without the glow showing rings — a step of four in opacity is
+	 * are as coarse as they can be without the glow showing rings – a step of four in opacity is
 	 * under two percent, which is below what can be seen against the world behind it.
 	 */
 	private static final int ALPHA_STEP = 2;
@@ -47,8 +47,8 @@ public final class Raster {
 	/**
 	 * How coarsely the glow is drawn: the side of one patch of even colour, in pixels.
 	 *
-	 * <p>A smooth ramp across a hundred pixels is the most expensive thing on screen — every shade
-	 * of it is a ring and every ring is its own row of rectangles — and it is also the one thing on
+	 * <p>A smooth ramp across a hundred pixels is the most expensive thing on screen – every shade
+	 * of it is a ring and every ring is its own row of rectangles – and it is also the one thing on
 	 * screen with no detail in it whatsoever. So it is drawn in patches. What that costs is a
 	 * staircase four pixels deep along each ring; what it buys is four times fewer rectangles, and
 	 * at a step of a hundredth in opacity there is nothing there to see a staircase in.
@@ -71,7 +71,7 @@ public final class Raster {
 	 * <p>Measured, not guessed. Anchoring every row costs more than it saves: each one starts a new
 	 * layer, and placing an element walks the layers from the top down, so a die two hundred rows
 	 * tall ends up walking two hundred layers for every rectangle in it. Four is where the two costs
-	 * cross — a d20 goes from ten million comparisons a frame to half a million.
+	 * cross – a d20 goes from ten million comparisons a frame to half a million.
 	 */
 	private static final int ANCHOR_ROWS = 4;
 
@@ -182,7 +182,7 @@ public final class Raster {
 				}
 
 				// Widest first, then as deep as that width will go. Trying it the other way about as
-				// well — tallest first, then as broad as that goes — was measured and won nothing:
+				// well – tallest first, then as broad as that goes – was measured and won nothing:
 				// what is left after the merge is the graded pixels along an edge, and those are one
 				// colour each whichever way they are read.
 				int right = x + 1;
@@ -205,7 +205,7 @@ public final class Raster {
 	/**
 	 * An invisible rectangle laid across a row before the row is drawn.
 	 *
-	 * <p>It draws nothing — it is empty colour — and it exists for what the game does on the other
+	 * <p>It draws nothing – it is empty colour – and it exists for what the game does on the other
 	 * side of {@code fill}. From 1.21.6 the gui keeps its elements in layers, and to place a new one
 	 * it walks the elements already there until it finds one that overlaps. Rectangles that tile a
 	 * picture never overlap, so every one of them walked past all the others, and a die drawn in
@@ -214,7 +214,7 @@ public final class Raster {
 	 * few comparisons instead of after all of them, and ten million becomes forty thousand.
 	 *
 	 * <p>Two rows deep so that consecutive rows' anchors overlap each other as well, and so cheap
-	 * that on versions with no such bookkeeping — everything before 1.21.6 — it is one more empty
+	 * that on versions with no such bookkeeping – everything before 1.21.6 – it is one more empty
 	 * quad per row of a die, which is nothing.
 	 */
 	private static void anchor(DrawContext context, int y, int width, int height) {
@@ -471,8 +471,8 @@ public final class Raster {
 	 * A soft round glow.
 	 *
 	 * <p>Written as the falloff it is rather than as the stack of sixteen discs it used to be built
-	 * from. The stack drew the middle of the glow sixteen times over — a third of a million pixels
-	 * for something meant to be barely noticed — where this touches each pixel once. The shape is
+	 * from. The stack drew the middle of the glow sixteen times over – a third of a million pixels
+	 * for something meant to be barely noticed – where this touches each pixel once. The shape is
 	 * the same one those discs added up to: nothing from the rim inwards, rising as the cube of the
 	 * distance travelled, flat across the middle third.
 	 */
@@ -498,8 +498,8 @@ public final class Raster {
 		int b = rgb & 0xFF;
 		float peak = strength * 0.3467f * 255.0f;
 		// Coarse patches everywhere, cut into fine ones only where there is enough colour for the
-		// staircase to show. The outskirts are where the rectangles are — the rings out there are the
-		// biggest circles on screen and their steps are a hundredth of an opacity each — and they are
+		// staircase to show. The outskirts are where the rectangles are – the rings out there are the
+		// biggest circles on screen and their steps are a hundredth of an opacity each – and they are
 		// also where nothing can be seen, so that is where the patches are allowed to be crude.
 		for (int y = align(top, GLOW_COARSE); y < bottom; y += GLOW_COARSE) {
 			for (int x = align(left, GLOW_COARSE); x < right; x += GLOW_COARSE) {
@@ -562,7 +562,7 @@ public final class Raster {
 	 * what a first attempt does and it draws a hard-edged disc: out at the rim, where the glow is a
 	 * one percent haze, an even step is the whole of it, and the haze ends in a circle you can see.
 	 * Spacing them by proportion puts the fine steps where the colour is faint and the coarse ones
-	 * where there is plenty of colour to hide them in — which is, not by accident, also how the
+	 * where there is plenty of colour to hide them in – which is, not by accident, also how the
 	 * stack of discs this replaced happened to fall.
 	 */
 	private static int ladder(int alpha) {
@@ -573,7 +573,7 @@ public final class Raster {
 		return Math.min(255, (alpha + step / 2) / step * step);
 	}
 
-	/** The old glow, kept for drawing outside a buffer — the offline previews and nothing else. */
+	/** The old glow, kept for drawing outside a buffer – the offline previews and nothing else. */
 	private static void discs(DrawContext context, float centerX, float centerY, float radius,
 			int rgb, float strength) {
 		int rings = 16;

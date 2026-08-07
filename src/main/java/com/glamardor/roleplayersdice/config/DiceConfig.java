@@ -55,7 +55,7 @@ public class DiceConfig {
 	/**
 	 * Escape calls the whole thing off: the die goes at once and the chat line arrives immediately.
 	 *
-	 * <p>The game menu does not open on that press, which is the point — the key you already reach
+	 * <p>The game menu does not open on that press, which is the point – the key you already reach
 	 * for to get out of something gets you out of this.
 	 */
 	public boolean dismissOnEscape = true;
@@ -79,7 +79,7 @@ public class DiceConfig {
 	 * Holds the server's line back until the die has landed, then prints it.
 	 *
 	 * <p>Turning this off leaves the chat exactly as the server sent it and plays the animation
-	 * alongside — for anyone who finds a rewritten chat log more confusing than a spoiled result.
+	 * alongside – for anyone who finds a rewritten chat log more confusing than a spoiled result.
 	 */
 	public boolean hideOriginalMessage = true;
 
@@ -107,7 +107,7 @@ public class DiceConfig {
 	 * <p>The default reads {@code [13 из 20]}, {@code [13 of 20]}, {@code [13 out of 20]} and
 	 * {@code [13/20]}, which is the shape every roleplay plugin seems to have converged on.
 	 * {@code out of} comes before {@code of} in the alternation on purpose: the choices are tried in
-	 * the order they are written, and {@code of} on its own would fail on {@code 13 out of 20} — the
+	 * the order they are written, and {@code of} on its own would fail on {@code 13 out of 20} – the
 	 * separator has to begin where the number left off, and there it begins with {@code out}.
 	 */
 	public String resultPattern = "\\[\\s*(-?\\d+)\\s*(?:из|out\\s+of|of|/)\\s*(-?\\d+)\\s*]";
@@ -144,7 +144,7 @@ public class DiceConfig {
 	/**
 	 * Where the die sits, as a nudge from the middle of the screen, in gui pixels.
 	 *
-	 * <p>Wide enough on both axes to put it in a corner if that is where it is wanted — a die in the
+	 * <p>Wide enough on both axes to put it in a corner if that is where it is wanted – a die in the
 	 * middle of the screen is in the way of the world on a server where people are also talking, and
 	 * whose corner is free depends on which other mods are on screen.
 	 */
@@ -404,7 +404,7 @@ public class DiceConfig {
 		return compiled;
 	}
 
-	/** @return true when {@code command} — the text after the slash — is one of ours. */
+	/** @return true when {@code command} – the text after the slash – is one of ours. */
 	public boolean isRollCommand(String command) {
 		String name = command.trim();
 		int space = name.indexOf(' ');

@@ -16,7 +16,7 @@ import java.io.File;
  * <p>Build-time only, run by hand. Everything here is the code the game runs: the same solid, the
  * same lighting, and above all the same engraving, with each numeral laid into the plane of the
  * face it belongs to. An icon drawn any other way is a picture of the mod rather than the mod, and
- * the first version of this one showed exactly that — numbers floating flat across faces they had
+ * the first version of this one showed exactly that – numbers floating flat across faces they had
  * nothing to do with.
  *
  * <pre>
@@ -48,7 +48,7 @@ public final class IconRenderer {
 		context.fill(0, 0, size, size, 0xFF1D1B26);
 
 		Solid solid = Solid.of(DiceShape.D20);
-		// Square on to the winning face and turned so its number stands upright — the pose the mod
+		// Square on to the winning face and turned so its number stands upright – the pose the mod
 		// lands a die in, and the only one in which an icon reads at sixteen pixels.
 		Quat facing = Quat.between(solid.normal(WINNING_FACE), new Vec3(0.0f, 0.0f, 1.0f));
 		Vec3 upright = facing.rotate(solid.up(WINNING_FACE));

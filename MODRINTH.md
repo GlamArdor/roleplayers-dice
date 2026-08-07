@@ -2,7 +2,7 @@
 
 **Your roleplay server prints `[13 out of 20]` in the chat. This mod holds that line back, throws a die for it, and lets the line through once the die has landed on the thirteen.**
 
-Client side only. The server is never told the mod exists, needs no plugin, and nothing about the roll changes — the number was decided the moment the command was sent. The mod only refuses to spoil it.
+Client side only. The server is never told the mod exists, needs no plugin, and nothing about the roll changes – the number was decided the moment the command was sent. The mod only refuses to spoil it.
 
 ---
 
@@ -12,25 +12,25 @@ You type `/dice 20 strength of the blow`. The command goes to the server untouch
 
 The server answers with something like `Eliandrelle von Silverheim strength of the blow [13 out of 20]`. That line does not reach the chat. Instead:
 
-**A die appears** in the middle of the screen, your name and what you are rolling for above it. It does not hang there like a picture: it turns slowly, shivers, hops every couple of seconds and lands with a rattle — and the longer it is ignored, the more impatient it gets. A ring closes around it, because nothing waits forever.
+**A die appears** in the middle of the screen, your name and what you are rolling for above it. It does not hang there like a picture: it turns slowly, shivers, hops every couple of seconds and lands with a rattle – and the longer it is ignored, the more impatient it gets. A ring closes around it, because nothing waits forever.
 
-**You throw it.** Click and it goes. Or **hold** the button and the die is in your hand: the camera freezes, a pointer appears, and the die follows it a moment late — that lag is the weight of the thing. It leans into the drag as it comes, tips over the way it is being hauled, and rocks back when you stop dead. Let go and it flies where the hand was going, as hard as the hand was going. The camera never moves, so from the outside a player throwing a die stands still instead of jerking their head at nothing.
+**You throw it.** Click and it goes. Or **hold** the button and the die is in your hand: the camera freezes, a pointer appears, and the die follows it a moment late – that lag is the weight of the thing. It leans into the drag as it comes, tips over the way it is being hauled, and rocks back when you stop dead. Let go and it flies where the hand was going, as hard as the hand was going. The camera never moves, so from the outside a player throwing a die stands still instead of jerking their head at nothing.
 
-**It lands where you threw it.** A knock, and the number, large, on the face. Then it holds still long enough to be read, walks back to the middle, and only then does everything else arrive at once — the colour, the glow, the sound and the words: **critical failure / failure / success / critical success**, and `13 out of 20` beneath.
+**It lands where you threw it.** A knock, and the number, large, on the face. Then it holds still long enough to be read, walks back to the middle, and only then does everything else arrive at once – the colour, the glow, the sound and the words: **critical failure / failure / success / critical success**, and `13 out of 20` beneath.
 
 **Then it fades**, and the line it was standing in for goes into the chat exactly as the server wrote it, colours, hovers, clickable pieces and all.
 
 ## The number is the server's number
 
-The die tumbles about a random axis and is guided onto its face over the last third of the throw, so it lands on precisely what the server rolled — upright, square to the camera, rather than at whatever angle it happened to stop at.
+The die tumbles about a random axis and is guided onto its face over the last third of the throw, so it lands on precisely what the server rolled – upright, square to the camera, rather than at whatever angle it happened to stop at.
 
 The faces carry different numbers, like a real die: drawn without repeats, and the number that came up is swapped onto the winning face rather than written over it. Roll `d100` on a twenty-sided body and it carries twenty different numbers out of the hundred. A six-sided die shows pips, not digits, unless you would rather it did not.
 
 ## Everyone's die is their own colour
 
-Each player's die takes its colour from their UUID — the same colour [Voice Subtitles](https://modrinth.com/mod/voice-subtitles) gives their speech. Whoever speaks in pale green throws pale green dice, and in a square where ten people are rolling that is clearer than any heading.
+Each player's die takes its colour from their UUID – the same colour [Voice Subtitles](https://modrinth.com/mod/voice-subtitles) gives their speech. Whoever speaks in pale green throws pale green dice, and in a square where ten people are rolling that is clearer than any heading.
 
-Other people's rolls come up small and out of the way by default: a little die by the edge, no dimming, no waiting to be clicked — it is not yours to throw. Turn that off and their rolls play out full size like your own.
+Other people's rolls come up small and out of the way by default: a little die by the edge, no dimming, no waiting to be clicked – it is not yours to throw. Turn that off and their rolls play out full size like your own.
 
 ## Getting out of one
 
@@ -40,7 +40,7 @@ And nothing is ever lost. A die nobody clicks throws itself on a timeout, a roll
 
 ## Fitting it to your server
 
-The pattern the mod reads, the command names it watches, the shapes, the sizes, the sounds, the colours and every timing are in the settings — under [Mod Menu](https://modrinth.com/mod/modmenu) with [Cloth Config](https://modrinth.com/mod/cloth-config), or through a screen of the mod's own if you have neither.
+The pattern the mod reads, the command names it watches, the shapes, the sizes, the sounds, the colours and every timing are in the settings – under [Mod Menu](https://modrinth.com/mod/modmenu) with [Cloth Config](https://modrinth.com/mod/cloth-config), or through a screen of the mod's own if you have neither.
 
 Out of the box it reads `[13 out of 20]`, `[13 of 20]` and `[13/20]`, and answers to `/dice`, `/roll` and their Russian equivalents. It understands `/dice 20`, `/dice d20` and `/dice 2d6` alike.
 
@@ -48,7 +48,7 @@ Out of the box it reads `[13 out of 20]`, `[13 of 20]` and `[13/20]`, and answer
 
 ### Teaching it how your server writes a roll
 
-Every plugin words it differently, so the line the mod looks for is a setting: **Result pattern**, a regular expression with **two capture groups — the number that came up first, the size of the die second**. That is the whole contract. The default is
+Every plugin words it differently, so the line the mod looks for is a setting: **Result pattern**, a regular expression with **two capture groups – the number that came up first, the size of the die second**. That is the whole contract. The default is
 
 ```
 \[\s*(-?\d+)\s*(?:из|out\s+of|of|/)\s*(-?\d+)\s*]
@@ -75,12 +75,6 @@ Five things worth knowing before you write your own:
 
 Then roll once. If the die appears, the pattern found the line; if the roll goes straight into the chat as it always did, it did not.
 
-## One jar, fourteen versions
-
-**1.20.5 through 1.21.11**, one file. Every pixel is drawn by hand through `DrawContext.fill` — the mod carries its own rasteriser, its own stroke font for the numerals and its own solid geometry — because textures, vertex buffers, render layers and matrices were all rewritten at least twice across that span, and `fill` was not.
-
-Requires [Fabric API](https://modrinth.com/mod/fabric-api). Cloth Config and Mod Menu are optional.
-
 ## Source and licence
 
-[Codeberg](https://codeberg.org/Glam_Ardor/roleplayers-dice) — LGPL 3.0 or later.
+[Codeberg](https://codeberg.org/Glam_Ardor/roleplayers-dice) – LGPL 3.0 or later.

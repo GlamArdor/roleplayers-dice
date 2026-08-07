@@ -1,107 +1,107 @@
 # Roleplayer's Dice
 
-Клиентский мод для Fabric: превращает бросок кубика на ролевом сервере в сцену из Baldur's Gate 3. Сервер печатает результат мгновенно, мод придерживает эту строку, показывает кубик, ждёт нажатия ЛКМ, крутит его, останавливает на том самом числе, которое выпало, подписывает вердикт и только потом отдаёт строку в чат.
+A client side Fabric mod that turns a roll on a roleplay server into a scene out of Baldur's Gate 3. The server prints the result the instant it is asked for; the mod holds that line back, shows a die, waits for the click, spins it, stops it on the number that actually came up, spells out the verdict, and only then lets the line into the chat.
 
-Один джар на **1.20.5 – 1.21.11** (14 версий игры).
+One jar for **1.20.5 – 1.21.11**, fourteen versions of the game.
 
-## Как это работает
+## How it works
 
-Игрок пишет `/dice 20 сила удара`. Команда уходит на сервер как есть – мод её не перехватывает и не переписывает, только запоминает, что она ушла и из какого числа бросали. Сервер отвечает строкой вида
+A player types `/dice 20 strength of the blow`. The command goes to the server exactly as typed – the mod does not intercept it or rewrite it, it only notes that it went and out of what. The server answers with a line like
 
 ```
-Элиандрэль фон Сильверхейм сила удара [13 из 20]
+Eliandrelle von Silverheim strength of the blow [13 out of 20]
 ```
 
-Мод узнаёт её по шаблону, забирает из чата, ставит в очередь и показывает кубик. Дальше:
+The mod recognises it by a pattern, takes it out of the chat, queues it and shows a die. Then:
 
-1. Кубик появляется в центре экрана, сверху строка «Имя: отыгровка», снизу подсказка «ЛКМ, чтобы бросить». Пока его не бросили, он не висит неподвижно: медленно поворачивается, подрагивает и раз в пару секунд подпрыгивает, приземляясь с короткой тряской, – и чем дольше его не трогают, тем он нетерпеливее. Надписи при этом стоят на месте: прыгает кубик, а не заголовок. Отключается настройкой «Кубик ёрзает в ожидании». Есть режим автоматического броска – тоже в настройках.
-2. Нажатие бросает его. А если **зажать** ЛКМ, кубик оказывается в руке: камера замирает, появляется курсор, кубик тянется за ним с отставанием – этот зазор и есть ощущение веса. Он же и заваливает кубик: пока его тащат, кубик наклоняется в сторону движения – ведущая грань уходит от камеры, задняя выворачивается наружу, а на поперечном рывке он вдобавок кренится набок, как башня. Наклон висит на пружине, поэтому резко остановленная рука оставляет кубик качаться, а не выпрямляет его мгновенно. Отпустили – полетел туда, куда вели, и тем дальше, чем резче вели: направление задаёт ось вращения, скорость – число оборотов, а сам кубик ещё какое-то время уходит в ту сторону, прежде чем вернуться в середину. Камера при этом не двигается вовсе: со стороны игрок, бросающий кубик, стоит на месте, а не дёргает головой. Кубик кувыркается вокруг случайной оси, замедляется и в последней трети броска доводится до нужной грани – так, что выпадает ровно то число, которое прислал сервер, и стоит оно вертикально, а не под случайным углом. Пока он летит, слышно, как он катится: не гул, а дробь ударов, которая редеет вместе с замедлением, потому что катящийся кубик именно так и звучит.
-3. Приземление там, куда бросили: стук и число крупно на грани – но пока только число. Цвет результата, свечение, вспышка и звук исхода – это одно событие с надписью, и оно ждёт, пока кубик встанет. Кубик держит паузу, чтобы число прочиталось, и неторопливо уезжает в середину – и только когда он окончательно встал, появляется вердикт – **критический провал / провал / успех / критический успех** – и строка «13 из 20». Порядок именно такой: надпись, которая появляется, а потом едет вслед за кубиком, читается как ошибка. Бросать можно куда угодно: курсор ходит по всему экрану, а кубику разрешено всё, кроме того, чтобы свеситься за край. Имя и отыгровка сверху не двигаются никогда.
-4. Кубик растворяется, и придержанная строка возвращается в чат – в исходном виде, со всеми цветами, ховерами и кликабельными кусками.
+1. The die appears in the middle of the screen, "Name: what the roll is for" above it and the hint "left click to throw" below. While nobody has thrown it, it does not hang there motionless: it turns slowly, shivers, and every couple of seconds it hops and comes down with a short rattle – and the longer it is ignored, the more impatient it gets. The words stay where they are: the die hops, not the heading. Switched off by the "die fidgets while it waits" setting. There is an automatic throw as well, also in the settings.
+2. A click throws it. **Holding** the button instead puts the die in your hand: the camera freezes, a pointer appears, and the die follows it a moment late – that gap is the weight of the thing. The same gap tips it over: as it is hauled about the die leans into the direction it is going, the leading face turning away from the camera and the trailing one coming into view, and a sideways jerk banks it over like a tower as well. The lean hangs on a spring, so a hand that stops dead leaves the die rocking rather than snapping upright. Let go and it flies where the hand was going, and the harder it was going the further it goes: the direction picks the axis it turns about, the speed picks how many times it goes over, and the die carries on that way for a moment before coming back to the middle. The camera does not move at all, so from the outside a player throwing a die stands still instead of jerking their head at nothing. It tumbles about a random axis, slows, and over the last third of the throw is guided onto the face it has to land on – so what comes up is precisely the number the server sent, standing upright rather than at some random angle. While it is in the air you can hear it roll: not a drone but a run of knocks, thinning out as it slows, because that is what a rolling die sounds like.
+3. It lands where it was thrown: a knock, and the number large on the face – but only the number so far. The colour of the result, the glow, the flash and the sound of the outcome are one event with the words, and that event waits until the die has come to rest. The die holds still long enough for the number to be read, walks back to the middle unhurried, and only once it has properly stopped does the verdict arrive – **critical failure / failure / success / critical success** – and the line "13 out of 20" with it. That order matters: words that appear and then travel across the screen after the die read as a mistake. You can throw it anywhere: the pointer goes over the whole screen, and the die is allowed everything except hanging off the edge. The name and what the roll is for never move.
+4. The die fades, and the line it was standing in for goes back into the chat in its original form, with every colour, hover and clickable piece intact.
 
-У каждого игрока свой цвет кубика, выведенный из его UUID – ровно тот же, каким мод Voice Subtitles красит его речь. Кто говорит бледно-зелёным, тот и кубики бросает бледно-зелёные; на площади, где бросают десятеро, это яснее любого заголовка. Если сервер не сказал, чей это бросок, остаются два цвета: свой костяной и чужой сине-серый, оба настраиваются.
+Every player's die is their own colour, worked out from their UUID – exactly the colour the Voice Subtitles mod gives their speech. Whoever speaks in pale green throws pale green dice, and on a square where ten people are rolling that is clearer than any heading. When the server does not say whose roll it is, two colours are left: bone for your own and blue grey for everybody else's, both configurable.
 
-Чужой бросок по умолчанию идёт компактно: маленький кубик у правого края, без затемнения мира и без ожидания нажатия – он не ваш, чтобы его бросать. Выключается, и тогда чужие броски идут как свои, во весь экран.
+Somebody else's roll is compact by default: a small die by the right edge, no dimming of the world and no waiting to be clicked, because it is not yours to throw. Turn it off and other people's rolls play out full size like your own.
 
-Из броска всегда можно выйти. **Escape** убирает кубик и печатает результат сразу – игровое меню при этом не открывается, следующее нажатие откроет его как обычно. **Полученный урон** убирает кубик мгновенно: кубик посреди экрана с притемнённым миром – слишком удобное прикрытие для того, кто подошёл со спины. Оба поведения отключаются в настройках.
+There is always a way out of a throw. **Escape** puts the die away and prints the result at once – the game menu does not open on that press, and the next one opens it as usual. **Taking damage** removes the die instantly: a die in the middle of the screen with the world dimmed behind it is far too good a cover for somebody who has just walked up behind you. Both can be switched off.
 
-Чужие броски по умолчанию не трогаются, но их можно включить. Если бросков пришло несколько, они играются по очереди; сверх лимита очереди строки идут в чат сразу.
+Other people's rolls are left alone by default, but can be turned on. Several rolls at once play one after another; anything over the queue limit goes straight to the chat.
 
-Ничего не потеряется: если по кубику не нажали, он бросается сам по таймауту; если анимацию нечем показать (нет мира, не применился хук HUD) – строка отдаётся немедленно; при выходе с сервера всё придержанное печатается.
+Nothing is ever lost: a die nobody clicks throws itself on a timeout; if there is nothing to draw the animation on (no world, or the HUD hook did not apply) the line is released immediately; and everything still held is printed when you leave the server.
 
-## Как строка узнаётся своей
+## How a line is recognised as yours
 
-По двум признакам сразу: команда ушла не дальше чем несколько секунд назад, и размер кубика в ответе совпадает с тем, который просили. На людной площади, где в ту же секунду бросают ещё трое, этого достаточно – у них другие числа. Шаблон и оба порога настраиваются, по умолчанию читаются `[13 из 20]`, `[13 of 20]`, `[13 out of 20]` и `[13/20]`.
+By two things at once: the command went out no more than a few seconds ago, and the size of the die in the answer matches the one that was asked for. On a busy square where three other people are rolling in the same second that is enough, because their numbers are different. The pattern and both thresholds are settings; out of the box it reads `[13 из 20]`, `[13 of 20]`, `[13 out of 20]` and `[13/20]`.
 
-Имена команд тоже настраиваются: по умолчанию `dice`, `roll`, `кубик`, `бросок`. Мод понимает и `/dice 20`, и `/dice d20`, и `/dice 2d6`.
+The command names are configurable too: `dice`, `roll`, `кубик` and `бросок` by default. The mod understands `/dice 20`, `/dice d20` and `/dice 2d6` alike.
 
-### Свой шаблон под свой сервер
+### Teaching it your server's wording
 
-Плагины пишут результат кто во что горазд, поэтому строка задаётся настройкой **«Шаблон результата»** – регулярным выражением с **двумя группами: первая – выпавшее число, вторая – размер кубика**. Это весь договор. По умолчанию там
+Plugins word the result however they please, so the line the mod looks for is a setting: **Result pattern**, a regular expression with **two capture groups: the number that came up first, the size of the die second**. That is the whole contract. The default is
 
 ```
 \[\s*(-?\d+)\s*(?:из|out\s+of|of|/)\s*(-?\d+)\s*]
 ```
 
-а если сервер пишет иначе:
+and when the server does something else:
 
-| Сервер печатает | Шаблон |
+| The server prints | Pattern |
 | --- | --- |
-| `Кара убеждение [13 из 20]` | по умолчанию |
-| `Kara persuasion [13 out of 20]` | по умолчанию |
-| `Кара убеждение [13/20]` | по умолчанию |
-| `Кара бросает 13 (d20)` | `(\d+)\s*\(\s*d(\d+)\s*\)` |
-| `Кара выбросила 13 на d20` | `выбросил\S*\s*(\d+)\s*на\s*d(\d+)` |
-| `❰ Кара ❱ 13 ⁄ 20` | `(\d+)\s*[/⁄]\s*(\d+)` |
-| `Кара: 13 (макс 20)` | `(\d+)\s*\(макс\s*(\d+)\)` |
+| `Kara persuasion [13 out of 20]` | the default |
+| `Кара убеждение [13 из 20]` | the default |
+| `Kara persuasion [13/20]` | the default |
+| `Kara rolls 13 (d20)` | `(\d+)\s*\(\s*d(\d+)\s*\)` |
+| `Kara rolled a 13 on a d20` | `rolled a (\d+) on a d(\d+)` |
+| `❰ Kara ❱ 13 ⁄ 20` | `(\d+)\s*[/⁄]\s*(\d+)` |
+| `Kara: 13 (max 20)` | `(\d+)\s*\(max\s*(\d+)\)` |
 
-Пять вещей, которые стоит знать, прежде чем писать своё:
+Five things worth knowing before writing your own:
 
-- **Шаблон ищется в строке, а не примеряется на неё целиком.** Достаточно, чтобы он где-нибудь в ней нашёлся.
-- **Начинать надо с числа, а не с начала строки.** Всё, что стоит перед совпадением, мод считает именем и отыгровкой – это и попадёт над кубиком.
-- **Оба числа должны быть в строке.** По размеру кубика мод и понимает, что это ответ на *вашу* команду, а не на чужую секундой раньше. Сервер, который печатает только результат, отследить нечем.
-- **Регистр уже не важен**: `из`, `ИЗ` и `Из` совпадут одинаково, `(?i)` дописывать не нужно.
-- **В экране настроек слеш пишется один раз**: `\[\s*(\d+)`. Если править `config/roleplayers_dice.json` руками, JSON требует их удваивать: `"\\[\\s*(\\d+)"`. Шаблон, который не компилируется, молча заменяется на стандартный – опечатка не утащит с собой чат.
+- **The pattern is searched for, not matched against the whole line.** It only has to turn up somewhere in it.
+- **Start it at the number, not at the start of the line.** Everything in front of the match is taken as the name and what the roll was for, and that is what ends up above the die.
+- **Both numbers have to be in the line.** The size is how the mod knows the line is answering *your* command rather than somebody else's a second earlier, so a server that prints only the result cannot be followed.
+- **It is already case insensitive.** `из`, `ИЗ` and `Из` all match; there is no need for `(?i)`.
+- **Typed into the settings screen, backslashes go in once**: `\[\s*(\d+)`. Editing `config/roleplayers_dice.json` by hand, JSON wants them doubled: `"\\[\\s*(\\d+)"`. A pattern that does not compile is quietly replaced by the default, so a typo cannot take the chat down with it.
 
-Дальше бросьте один раз. Появился кубик – шаблон нашёл строку; результат ушёл в чат как раньше – не нашёл.
+Then roll once. If the die appears, the pattern found the line; if the result goes into the chat as it always did, it did not.
 
-## Имя и отыгровка
+## The name and what the roll is for
 
-Над кубиком стоит «Имя: за что бросают». Разбирается это из самой строки сервера, тремя способами по убыванию надёжности:
+Above the die stands "Name: what they are rolling for". It is worked out of the server's own line in three ways, in descending order of how much each can be trusted:
 
-1. Свой бросок, где команда сказала, за что бросают. Строка кончается ровно этими словами, значит всё, что перед ними, – имя, ровно как его пишет сервер.
-2. Чужой бросок на сервере, который вешает на имя ховер `show_entity`. В ховере лежит uuid, по нему имя берётся из списка игроков и снимается с начала строки – остаётся отыгровка.
-3. Ни то ни другое: вся строка до скобок считается именем, потому что имя со слипшейся отыгровкой всё ещё читается, а отыгровка, поданная как имя, – нет.
+1. Your own roll, where the command said what it was for. The line ends in exactly those words, so everything in front of them is the name, exactly as the server writes it.
+2. Somebody else's roll on a server that tags names with a `show_entity` hover. The hover carries a uuid, so the name is read out of the player list and taken off the front of the line, leaving what the roll was for.
+3. Neither. Then the whole prefix is treated as the name, because a name with the skill stuck to it still reads, and a skill printed as though it were somebody's name does not.
 
-## Кубик
+## The die
 
-Пять тел: d4, d6, d8, d12, d20. По умолчанию форма подбирается по числу из команды, всё нестандартное (d100 и прочее) бросается двадцатигранником.
+Five solids: d4, d6, d8, d12, d20. By default the shape is picked from the number in the command, and anything unusual (d100 and the like) is thrown on a twenty sided body.
 
-Числа на гранях все разные, как на настоящем кубике: они берутся без повторов, а выпавшее не дописывается поверх, а меняется местами с той гранью, где оно уже лежало (иначе кубик терял одно число и показывал другое дважды). Если бросок был из большего числа, чем граней, – d100 на двадцатиграннике – грани получают двадцать разных чисел из сотни. Если из меньшего, повторы неизбежны, и тогда числа раскладываются как можно ровнее.
+The numbers on the faces are all different, as on a real die: they are drawn without repeats, and the number that came up is not written over the winning face but swapped onto it (otherwise the die lost one number and showed another twice). If the roll was out of more than the die has faces – d100 on a d20 – the faces get twenty different numbers out of the hundred. If out of fewer, repeats are unavoidable, and then the numbers are spread as evenly as the solid allows.
 
-Шестигранник по умолчанию несёт точки, а не цифры, как обычный игральный кубик; выключается в настройках. Цифры на всех гранях одного кегля: высота считается один раз, по самому широкому числу, которое кубик несёт, поэтому двузначное число шире однозначного, а не ниже его, и шестёрка с подчёркиванием не мельче единицы.
+A six sided die carries pips rather than numerals by default, the way an ordinary die does; switchable. The numerals are one size across the whole die: the height is worked out once, from the widest number the die carries, so a two digit number is wider than a one digit number rather than shorter, and a 6 with its underline is no smaller than a 1.
 
-Цифры выгравированы в плоскости своих граней: каждая рисуется в системе координат грани и вместе с ней наклоняется, сжимается и уезжает за ребро. Поэтому цифра не может вылезти на соседнюю грань – ровно так же, как не может этого сделать сама грань, – а размер подбирается один раз, в координатах модели, по наибольшей окружности, которая в грань помещается. Шестёрка и девятка подчёркнуты, как на настоящих кубиках.
+The numerals are engraved in the plane of their own faces: each is drawn in the coordinate system of its face and tilts, squashes and disappears over the edge along with it. So a numeral cannot climb onto a neighbouring face any more than the face itself can, and its size is settled once, in model coordinates, against the largest circle that fits inside a face. Sixes and nines are underlined, as on real dice.
 
-Рисуется всё вручную, прямоугольниками, через `DrawContext.fill` – собственный растеризатор с построчным сглаживанием (`render/Raster.java`), собственный штриховой шрифт для цифр (`render/Digits.java`) и собственная геометрия тел, которая собирает грани из вершин, а не хранит списки индексов (`render/Solid.java`). Причина ровно одна: всё остальное – текстуры, буферы вершин, слои рендера, матрицы – между 1.20.5 и 1.21.11 переписали как минимум дважды, а `fill` не менялся. Отсюда и один джар на весь диапазон.
+All of it is drawn by hand, in rectangles, through `DrawContext.fill`: a rasteriser of the mod's own with per scanline anti-aliasing (`render/Raster.java`), a stroke font of its own for the numerals (`render/Digits.java`), and geometry of its own that builds faces out of vertices rather than storing index lists (`render/Solid.java`). There is exactly one reason for that: everything else – textures, vertex buffers, render layers, matrices – was rewritten at least twice between 1.20.5 and 1.21.11, and `fill` was not. Hence one jar for the whole range.
 
-## Чего стоит кадр
+## What a frame costs
 
-Прямоугольник дорог не там, где кажется. С 1.21.6 каждый переданный в `fill` прямоугольник игра кладёт в слой, а чтобы понять, в какой, сравнивает его со всеми, что уже там лежат, пока не найдёт пересекающийся (`GuiRenderState.findAndGoToLayerIntersecting`). Прямоугольники, которыми замощена картинка, не пересекаются никогда – значит каждый обходит все предыдущие, и цена кадра растёт как квадрат их числа. Первая версия отдавала игре 14 600 прямоугольников на кадр, это 107 миллионов сравнений и девять кадров в секунду.
+A rectangle is expensive somewhere other than where you would think. Since 1.21.6 the game puts every rectangle handed to `fill` into a layer, and to work out which layer it compares that rectangle with all the ones already there until it finds one that intersects (`GuiRenderState.findAndGoToLayerIntersecting`). Rectangles tiling a picture never intersect, so each one walks past all of its predecessors and the cost of a frame grows as the square of their number. The first version handed the game 14,600 rectangles a frame: 107 million comparisons, and nine frames a second.
 
-Три меры, все проверяемые `tools/PerfCheck.java`, который считает и прямоугольники, и сравнения по модели того же алгоритма:
+Three measures, all of them checkable with `tools/PerfCheck.java`, which counts both the rectangles and the comparisons against a model of the same algorithm:
 
-1. **Сначала картинка, потом прямоугольники.** Между `Raster.begin` и `Raster.flush` ничего не уходит в игру: тела, рёбра, штрихи цифр и свечение складываются в свой буфер, и только готовая картинка режется на прямоугольники, склеенные и по горизонтали, и по вертикали. Платим за то, что видно, а не за то, из чего это собрано: 14 600 → 4 600.
-2. **Свечение как формула, а не как стопка дисков.** Шестнадцать наложенных кругов рисовали середину шестнадцать раз; теперь это один проход с падением по кубу расстояния, лесенкой с шагом в восьмую часть текущей прозрачности (мелкие ступени там, где цвета мало, крупные там, где его много – иначе край обрывается видимым кругом) и патчами по три пикселя, потому что в мягкой дымке нечему быть резким. Заодно стало ровнее прежнего: 5 890 → 1 640.
-3. **Якорь раз в четыре строки.** Пустой прямоугольник во всю ширину, который не рисует ничего, но пересекается со всеми прямоугольниками своих строк, – поиск слоя утыкается в него сразу, а не перебирает весь кадр. Чаще нельзя: каждый якорь заводит слой, а слои тоже обходятся. 10,7 млн сравнений → 540 тысяч.
+1. **The picture first, the rectangles after.** Between `Raster.begin` and `Raster.flush` nothing reaches the game: the solids, the edges, the strokes of the numerals and the glow are composed into a buffer of the mod's own, and only the finished picture is cut into rectangles, merged along both axes. Pay for what is visible rather than for what it was assembled from: 14,600 to 4,600.
+2. **The glow as a formula rather than a stack of discs.** Sixteen overlaid circles drew the middle sixteen times over; now it is one pass with a falloff cubic in distance, a ladder stepping by an eighth of the current alpha (fine steps where there is little colour, coarse ones where there is a lot, or the edge ends in a visible ring) and patches three pixels across, because there is nothing in a soft haze for anything to be sharp about. It came out smoother than before as well: 5,890 to 1,640.
+3. **An anchor every four rows.** An empty rectangle the full width, which draws nothing but intersects every rectangle on its rows, so the search for a layer trips over it at once instead of walking the whole frame. No more often than that: each anchor starts a layer, and layers are walked too. 10.7 million comparisons to 540,000.
 
-Итого d20 в самой тяжёлой позе: 4 100 прямоугольников и 472 тысячи сравнений вместо 14 600 и 107 миллионов, то есть в две сотни раз меньше работы на стороне игры, плюс вдвое подешевел сам растеризатор.
+All told, a d20 in its heaviest pose: 4,100 rectangles and 472,000 comparisons instead of 14,600 and 107 million, which is two hundred times less work on the game's side, and the rasteriser itself got twice as cheap.
 
-Дальше начинается предел: оставшиеся прямоугольники – это не расточительство, а сглаженные края. Каждый наклонный край стоит по прямоугольнику на строку, и кубик со ста двадцатью строками, десятью видимыми гранями, их рёбрами и цифрами столько и стоит. Проверено перебором: убрать сглаживание – минус 4%, не рисовать цифры на почти боковых гранях – минус 0.4%, тоньше рёбра – минус 3%. Поэтому кто упирается в это всерьёз, тому нужны не проценты, а два выключателя, и они есть: **свечение** – минус 23% прямоугольников (это плавная растяжка, худшее, что можно просить у прямоугольников), **рёбра** – ещё минус 20%. Вдвоём: 4 100 → 2 500.
+Past that is the floor: the rectangles that remain are not waste, they are anti-aliased edges. Every sloping edge costs a rectangle per row, and a die a hundred and twenty rows tall, with ten visible faces, their edges and their numerals, costs exactly that. Measured by trying it: dropping the anti-aliasing saves 4%, not drawing numerals on nearly edge-on faces 0.4%, thinner edges 3%. So anyone who really runs into this needs switches rather than percentages, and there are two: the **glow** is 23% of the rectangles (it is a smooth gradient, the worst thing there is to ask of rectangles), the **edges** another 20%. Together: 4,100 to 2,500.
 
-Что ещё срезано, не трогая сам кубик: у свечения на окраинах патч вдвое крупнее, чем в середине (там ступени лесенки по одной двухсотпятидесятой – смотреть не на что, а колец там больше всего), и надпись обводится четырьмя смещениями вместо восьми, потому что у шрифта с прямыми штрихами четыре угловых смещения ложатся туда, где уже прошли боковые. Каждая обводка – это заново собранная строка текста.
+What else was cut without touching the die itself: the glow uses patches twice as coarse on its outskirts as in the middle (the ladder steps there are a two hundred and fiftieth apiece, there is nothing to look at, and that is where most of the rings are), and text is outlined with four offsets instead of eight, because with a straight stroke font the four corner offsets land where the side ones have already been. Every outline is a whole line of text assembled again.
 
-Проверить на своей машине:
+To measure it yourself:
 
 ```
 javac -encoding UTF-8 -d build/tools-perf tools/stub/net/minecraft/client/gui/DrawContext.java \
@@ -111,47 +111,52 @@ java -cp build/tools-perf PerfCheck
 java -Drpdice.glow=0 -Drpdice.edges=0 -cp build/tools-perf PerfCheck
 ```
 
-## Настройки
+## Settings
 
-Кубик не обязан висеть посреди экрана: сдвиги по горизонтали и вертикали двигают всю сцену куда угодно, хоть в угол.
+The die does not have to hang in the middle of the screen: the horizontal and vertical offsets move the whole scene anywhere, a corner included.
 
-`/roleplayersdice` или Mod Menu. Экран прозрачный, кубик за ним бросается сам, пока настройки открыты, и меняется прямо во время правки. Есть версия на Cloth Config (один список, категории сбоку, общий поиск) и встроенная, на случай если Cloth не установлен.
+`/roleplayersdice`, or Mod Menu. The screen is transparent, the die behind it throws itself while the settings are open, and it changes as the settings are edited. There is a Cloth Config version (one list, categories down the side, one search) and a built in one for when Cloth is not installed.
 
-Команды:
+Commands:
 
 ```
-/roleplayersdice              открыть настройки
-/roleplayersdice demo         бросить пример
-/roleplayersdice test 13 20 сила удара
+/roleplayersdice              open the settings
+/roleplayersdice demo         throw an example
+/roleplayersdice test 13 20 strength of the blow
+/roleplayersdice other 18 20 Kara
 /roleplayersdice on | off
 ```
 
-## Про диапазон версий
+## About the version range
 
-Диапазон проверен не на глаз. `tools/CompatCheck.java` читает собранный джар, вытаскивает из него все ссылки на Minecraft (после ремапа они в intermediary-именах, а те стабильны между версиями по построению) и сверяет каждую – с точной сигнатурой – с intermediary-маппингами каждой версии диапазона. Запуск:
+The range was not decided by eye. `tools/CompatCheck.java` reads the built jar, pulls out every reference to Minecraft in it (after remapping they are intermediary names, and those are stable across versions by construction) and checks each one, with its exact signature, against the intermediary mappings of every version in the range:
 
 ```
 javac -d build/tools-compat tools/CompatCheck.java
-java -cp build/tools-compat CompatCheck build/libs/roleplayers-dice-<версия>.jar build/mappings
+java -cp build/tools-compat CompatCheck build/libs/roleplayers-dice-<version>.jar build/mappings
 ```
 
-Что показала проверка и что с этим сделано:
+What the check turned up, and what was done about it:
 
-- `InGameHud.render` до 1.20.5 принимал float, после – счётчик тиков. Два хука, каждый необязательный; второй называет цель в intermediary и просит не ремапить себя, потому что иначе до сигнатуры, которой нет в маппингах сборки, не дотянуться.
-- `SoundManager.play` с 1.21.6 возвращает дескриптор, раньше не возвращал ничего. Звук играется через `player.playSound`, чья сигнатура не менялась.
-- `DrawContext.drawText` до 1.21.6 возвращал ширину, после – ничего. Ищется рефлексией по типам аргументов (`render/Labels.java`).
-- `Mouse.onMouseButton` с 1.21.9 принимает объект кнопки вместо двух int. Хук необязательный; где он не применился, нажатие ловится через привязку удара – кубик всё так же бросается кликом, только клик заодно доходит до мира.
-- `Screen.applyBlur` менялся дважды. Инъекция необязательная: на версиях, где она не применилась, за настройками остаётся ванильное размытие.
-- `HoverEvent.ShowEntity` до 1.21.5 был другим типом. Единственное место, где он упоминается, вынесено в `roll/HoverNames.java`: там первый же `NoClassDefFoundError` ловится, ховеры перестают опрашиваться навсегда, и имя берётся из самой строки.
+- `InGameHud.render` took a float before 1.20.5 and a tick counter after. Two hooks, each optional; the second names its target in intermediary and asks not to be remapped, because otherwise there is no reaching a signature the build's mappings do not have.
+- `SoundManager.play` returns a handle from 1.21.6 and returned nothing before. Sound goes through `player.playSound`, whose signature never changed.
+- `DrawContext.drawText` returned a width before 1.21.6 and nothing after. It is found by reflection on the argument types (`render/Labels.java`).
+- `Mouse.onMouseButton` takes a button object instead of two ints from 1.21.9. The hook is optional; where it did not apply the press is caught through the attack key binding, so the die is still thrown by clicking, and the click merely reaches the world as well.
+- `Screen.applyBlur` changed twice. The injection is optional: on versions where it did not apply, the settings keep the vanilla blur behind them.
+- `HoverEvent.ShowEntity` was a different type before 1.21.5. The only place it is named is isolated in `roll/HoverNames.java`, where the first `NoClassDefFoundError` stops hovers being asked about for good, and the name is taken from the line itself.
 
-Ни один из этих отказов не может придержать строку в чате: если хук HUD не применился, мод об этом знает и не берёт строки вообще.
+None of those refusals can leave a line stuck in limbo: if the HUD hook did not apply, the mod knows, and holds no lines at all.
 
-Вживую собрано и запущено на 1.21.8. Геометрия тел и растеризатор проверяются без игры – `tools/SolidCheck.java` и `tools/RasterPreview.java` рисуют кубики в PNG через тот же код, которым мод рисует их на экране.
+Built and run for real on 1.21.8. The geometry of the solids and the rasteriser are checked without the game: `tools/SolidCheck.java` and `tools/RasterPreview.java` draw dice into PNGs through the same code that draws them on screen.
 
-## Сборка
+## Building
 
 ```
 ./gradlew build
 ```
 
-Готовый джар – `build/libs/roleplayers-dice-1.0.0+1.20.5-1.21.11.jar`. Нужен Fabric API, Cloth Config и Mod Menu опциональны.
+The jar comes out as `build/libs/roleplayers-dice-1.0.0+1.20.5-1.21.11.jar`. Fabric API is required; Cloth Config and Mod Menu are optional.
+
+## Licence
+
+LGPL 3.0 or later.

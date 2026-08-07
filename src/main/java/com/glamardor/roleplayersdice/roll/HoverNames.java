@@ -12,15 +12,15 @@ import java.util.UUID;
 /**
  * Reads the name of whoever a chat line is about, out of the decoration the server already sends.
  *
- * <p>Roleplay plugins habitually attach a show_entity hover to the name they print — the tooltip
- * you get pointing at somebody's message — and that hover is, by its own definition, an entity type
+ * <p>Roleplay plugins habitually attach a show_entity hover to the name they print – the tooltip
+ * you get pointing at somebody's message – and that hover is, by its own definition, an entity type
  * and a uuid. So the thrower can be identified without asking the server for anything.
  *
  * <p>Kept apart from the rest of the chat handling for one reason: this is the only place in the
  * mod that touches a class Mojang reshaped inside the supported range. Before 1.21.5 that hover was
  * a different type entirely, and naming it here means the failure is a single
  * {@link NoClassDefFoundError} the first time a hover is examined, caught once and never risked
- * again — instead of an exception per message with a stack trace to match.
+ * again – instead of an exception per message with a stack trace to match.
  */
 final class HoverNames {
 

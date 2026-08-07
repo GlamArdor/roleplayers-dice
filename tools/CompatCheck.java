@@ -22,8 +22,8 @@ import java.util.zip.ZipInputStream;
 /**
  * Checks that one jar really does fit every game version it claims.
  *
- * <p>A remapped Fabric jar refers to Minecraft by intermediary name — {@code class_332},
- * {@code method_25294} — and those names are stable across versions by design: the same name means
+ * <p>A remapped Fabric jar refers to Minecraft by intermediary name – {@code class_332},
+ * {@code method_25294} – and those names are stable across versions by design: the same name means
  * the same member for as long as that member exists. So whether this jar runs on a given version is
  * a question with an exact answer, and it is this: does every intermediary class, field and method
  * the jar names, with the exact descriptor it names it by, appear in that version's intermediary
@@ -31,7 +31,7 @@ import java.util.zip.ZipInputStream;
  *
  * <p>Both halves matter. A missing name is a member that was deleted or added later; a name whose
  * descriptor no longer matches is a member whose signature was changed, which crashes just as hard
- * and is far easier to miss — {@code InGameHud.render} is the same name either side of 1.20.5 and
+ * and is far easier to miss – {@code InGameHud.render} is the same name either side of 1.20.5 and
  * took a bare float on one side of it.
  *
  * <p>Mixin targets are checked too, out of the refmap, since those are resolved by name at load

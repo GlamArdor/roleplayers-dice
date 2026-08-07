@@ -24,8 +24,8 @@ public final class ConfigScreenFactory {
 			try {
 				return ClothConfigScreens.build(parent);
 			} catch (Throwable error) {
-				// A Cloth major version bump — or an older Cloth than this was built against, which
-				// is exactly what a jar spanning eight game versions will meet — degrades to our own
+				// A Cloth major version bump – or an older Cloth than this was built against, which
+				// is exactly what a jar spanning eight game versions will meet – degrades to our own
 				// screen rather than taking the game with it.
 				RoleplayersDice.LOGGER.warn("Cloth Config screen failed, using the built-in one", error);
 			}

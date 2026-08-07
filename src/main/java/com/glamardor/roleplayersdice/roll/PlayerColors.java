@@ -10,7 +10,7 @@ import java.util.UUID;
  * <p>The same function, bit for bit, as the one Voice Subtitles uses to colour who is speaking: both
  * halves of the uuid folded together, the result taken round the hue wheel, and saturation and
  * brightness held fixed. That is the whole point of copying it rather than inventing something
- * prettier — on a server where both mods are installed, the die somebody throws and the subtitles
+ * prettier – on a server where both mods are installed, the die somebody throws and the subtitles
  * they speak in come out the same colour, and after an evening of play that colour is that person.
  *
  * <p>Folding the halves matters on servers in offline mode, which hand out uuids in sequence: unfolded,

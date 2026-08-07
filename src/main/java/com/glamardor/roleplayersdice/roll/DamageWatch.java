@@ -12,7 +12,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
  * health lost and it is gone, with the roll printed to the chat where it would have gone anyway.
  *
  * <p>Watched from the client tick rather than through a damage event, because the client is only
- * ever told the result — health went down — and that is enough. It also catches the cases a damage
+ * ever told the result – health went down – and that is enough. It also catches the cases a damage
  * event would miss: drowning, burning, falling, poison.
  */
 public final class DamageWatch {

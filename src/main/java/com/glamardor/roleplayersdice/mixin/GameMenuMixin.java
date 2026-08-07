@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Escape takes the die off the screen instead of opening the game menu.
  *
  * <p>Hooked at the menu rather than at the key, because this is the one place every way of asking
- * to get out of what you are looking at arrives — and because a key hook would have to know which
+ * to get out of what you are looking at arrives – and because a key hook would have to know which
  * key that is on this player's keyboard.
  *
  * <p>Only the first press. The die is gone by the time it returns, so pressing escape again opens

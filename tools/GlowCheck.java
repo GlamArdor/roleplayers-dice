@@ -8,8 +8,8 @@ import java.io.File;
 /**
  * The glow, old against new, on the background that shows banding worst.
  *
- * <p>The glow was rebuilt for speed — a stack of sixteen discs redrawn over each other became one
- * pass with a stepped falloff — and the one thing that could have been lost in the trade is
+ * <p>The glow was rebuilt for speed – a stack of sixteen discs redrawn over each other became one
+ * pass with a stepped falloff – and the one thing that could have been lost in the trade is
  * smoothness. Left is what the mod used to draw, right is what it draws now, and the count under
  * each is what the gui renderer is asked for.
  *

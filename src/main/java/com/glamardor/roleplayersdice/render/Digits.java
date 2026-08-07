@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Numbers, drawn as strokes rather than typed.
  *
- * <p>The game's own text renderer can only draw at the size it was built at — scaling it means the
+ * <p>The game's own text renderer can only draw at the size it was built at – scaling it means the
  * matrix stack, and that is the one part of the drawing API whose very type changed inside the
  * version range this jar covers. Since the numbers are the thing the whole animation exists to
  * show, and they have to be big, they are drawn as line work instead: the same rasteriser the die
@@ -16,7 +16,7 @@ import java.util.List;
  *
  * <p>Every glyph is defined in a box one unit tall and {@link #ADVANCE} wide, y up. Nothing here
  * knows about the screen: each point is handed to a {@link Surface}, which decides where it lands.
- * That is what lets the same glyphs be engraved into the plane of a turning face — the surface is
+ * That is what lets the same glyphs be engraved into the plane of a turning face – the surface is
  * the face, so the number leans, foreshortens and disappears round the edge exactly as the face
  * does, and can no more spill over onto a neighbouring face than the face itself can.
  */
@@ -254,7 +254,7 @@ public final class Digits {
 		return points.toArray(new float[0][]);
 	}
 
-	/** The same stroke turned half a turn inside its box — how a nine is a six. */
+	/** The same stroke turned half a turn inside its box – how a nine is a six. */
 	private static float[][] mirrored(float[][] points) {
 		float[][] turned = new float[points.length][2];
 		for (int i = 0; i < points.length; i++) {

@@ -5,8 +5,8 @@ import java.util.Random;
 /**
  * A rotation, as a unit quaternion.
  *
- * <p>Quaternions rather than angles because the throw has to end somewhere exact — one particular
- * face square on to the camera — and getting there from wherever the tumble happens to be is a
+ * <p>Quaternions rather than angles because the throw has to end somewhere exact – one particular
+ * face square on to the camera – and getting there from wherever the tumble happens to be is a
  * shortest-arc interpolation between two orientations, which is the one thing Euler angles cannot
  * do without flipping over on the way.
  */
@@ -31,7 +31,7 @@ public record Quat(float w, float x, float y, float z) {
 	}
 
 	public Vec3 rotate(Vec3 point) {
-		// v + 2q_v × (q_v × v + w·v) — the usual expansion, without building a matrix for it.
+		// v + 2q_v × (q_v × v + w·v) – the usual expansion, without building a matrix for it.
 		Vec3 axis = new Vec3(x, y, z);
 		Vec3 t = axis.cross(point).times(2.0f);
 		return point.plus(t.times(w)).plus(axis.cross(t));

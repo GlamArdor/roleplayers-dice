@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * <p>Watched here rather than registered as a client command on purpose. A client-side
  * {@code /dice} would take the name away from the server: its own arguments, its own completions
  * and its own permission checks would all stop working, and every server spells the command
- * differently. Here the command is untouched — it is sent exactly as typed, and the mod merely
+ * differently. Here the command is untouched – it is sent exactly as typed, and the mod merely
  * knows that it was.
  */
 @Mixin(ClientPlayNetworkHandler.class)

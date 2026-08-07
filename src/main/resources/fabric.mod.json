@@ -3,7 +3,7 @@
 	"id": "roleplayersdice",
 	"version": "${version}",
 	"name": "Roleplayer's Dice",
-	"description": "Turns a roleplay server's /dice command into a Baldur's Gate style throw: the result is held out of the chat, a die appears, you click, it tumbles, and the number it lands on is the one the server rolled — with the verdict spelled out underneath. Client side only; the server is never told it exists.",
+	"description": "Turns a roleplay server's /dice command into a Baldur's Gate style throw: the result is held out of the chat, a die appears, you click, it tumbles, and the number it lands on is the one the server rolled – with the verdict spelled out underneath. Client side only; the server is never told it exists.",
 	"authors": [
 		"Glam_Ardor"
 	],

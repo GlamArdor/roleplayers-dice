@@ -4,8 +4,8 @@ package com.glamardor.roleplayersdice.config;
  * Which solid gets thrown.
  *
  * <p>{@link #AUTO} picks the die a table would have reached for: a d20 message gets the twenty
- * sided one, a d6 message the cube. Anything with no matching solid — the d100s and the d10000s
- * servers like — is thrown as a d20, which is the die the whole look is borrowed from.
+ * sided one, a d6 message the cube. Anything with no matching solid – the d100s and the d10000s
+ * servers like – is thrown as a d20, which is the die the whole look is borrowed from.
  */
 public enum DiceShape {
 	AUTO(0),

@@ -17,11 +17,11 @@ import java.util.regex.Pattern;
  * out exactly as typed, and a note of it is kept here for a few seconds.
  *
  * <p>The note carries the size of the die, which is what makes the match reliable on a busy server
- * where three other people rolled in the same second — theirs are out of different numbers.
+ * where three other people rolled in the same second – theirs are out of different numbers.
  */
 public final class PendingCommands {
 
-	/** {@code 20}, {@code d20}, {@code 2d6}, {@code к20} — the ways a die gets written down. */
+	/** {@code 20}, {@code d20}, {@code 2d6}, {@code к20} – the ways a die gets written down. */
 	private static final Pattern DIE = Pattern.compile("^(\\d*)[dдк](\\d+)$",
 			Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
@@ -76,7 +76,7 @@ public final class PendingCommands {
 	/**
 	 * Claims the note that this result answers, if there is one.
 	 *
-	 * @return the command that asked for this roll, or {@code null} when nothing matches — which
+	 * @return the command that asked for this roll, or {@code null} when nothing matches – which
 	 *         means somebody else rolled it
 	 */
 	@Nullable
@@ -98,7 +98,7 @@ public final class PendingCommands {
 
 	private static boolean matches(Sent sent, int max, DiceConfig config) {
 		if (sent.max() < 0) {
-			// The command named no die — "/dice" on its own, with the server picking — so the size
+			// The command named no die – "/dice" on its own, with the server picking – so the size
 			// in the answer cannot be checked against anything and any answer will do.
 			return true;
 		}

@@ -49,7 +49,7 @@ final class ClothConfigScreens {
 		builder.setTransparentBackground(true);
 		// One long list with the categories down the side, rather than tabs. Tabbed, the search box
 		// only looks inside the tab you are standing in, so finding a setting means knowing which
-		// tab it lives in first — which is exactly what a search is for.
+		// tab it lives in first – which is exactly what a search is for.
 		builder.setGlobalized(true);
 		builder.setGlobalizedExpanded(true);
 

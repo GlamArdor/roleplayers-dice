@@ -20,8 +20,8 @@ import org.jetbrains.annotations.Nullable;
  * <p>Drawn entirely out of filled rectangles by way of {@link Raster}, for the reason given there:
  * one jar, every version from 1.20.5 to 1.21.8, no texture and no matrix anywhere in it.
  *
- * <p>The lighting is deliberately simple — one fixed light, a rim term, and a colour that bleeds in
- * as the die lands — because the die is in motion for most of the time it is visible and anything
+ * <p>The lighting is deliberately simple – one fixed light, a rim term, and a colour that bleeds in
+ * as the die lands – because the die is in motion for most of the time it is visible and anything
  * more subtle would not survive being seen for a fifth of a second at a time.
  */
 public final class DiceOverlay {
@@ -52,8 +52,8 @@ public final class DiceOverlay {
 	/**
 	 * Whether the HUD hook has ever fired.
 	 *
-	 * <p>Watched because both of the hooks that call this are optional — one for each shape the HUD
-	 * method has had — and a version where neither applies would otherwise fail silently, with the
+	 * <p>Watched because both of the hooks that call this are optional – one for each shape the HUD
+	 * method has had – and a version where neither applies would otherwise fail silently, with the
 	 * chat line held back and no die to release it.
 	 */
 	public static boolean hasDrawn() {
@@ -96,13 +96,13 @@ public final class DiceOverlay {
 		Raster.clip(width, height);
 
 		// Two centres: where the die would sit still, and where it actually is this instant. The words
-		// belong to the first — a heading that hops along with the die is a heading nobody can read,
+		// belong to the first – a heading that hops along with the die is a heading nobody can read,
 		// and the fidgeting is the die's alone.
 		boolean compact = show.compact();
 		float restSize = BASE_SIZE * (config.diceSizePercent / 100.0f)
 				* (compact ? config.compactSizePercent / 100.0f : 1.0f);
 		// Somebody else's roll goes to the right of the screen, out of the way of the chat on one side
-		// and of whatever is being played out in the middle — but not against the edge itself. The
+		// and of whatever is being played out in the middle – but not against the edge itself. The
 		// words under a die are wider than the die is, and a name pressed into the corner cannot be
 		// centred under anything.
 		float restX = compact
@@ -137,8 +137,8 @@ public final class DiceOverlay {
 
 		// Everything the die is made of goes into one buffer and comes out as one picture. Drawn
 		// straight to the screen it costs the gui renderer some fifteen thousand rectangles a frame
-		// — glow rings, then faces, then edges over them, then every stroke of every numeral, each
-		// paid for whether or not anything ends up seeing it — and that is what dropped the frame
+		// – glow rings, then faces, then edges over them, then every stroke of every numeral, each
+		// paid for whether or not anything ends up seeing it – and that is what dropped the frame
 		// rate into single figures on a die that is only two hundred pixels across.
 		// Only as much of the screen as the die can actually reach. Without the glow that is a much
 		// smaller box, and the whole box is scanned pixel by pixel when the picture is cut up.
@@ -299,7 +299,7 @@ public final class DiceOverlay {
 	 *
 	 * <p>That also settles the size question for good. A number laid into the plane cannot leave the
 	 * face any more than the face can leave itself, so it is fitted once, in model space, against the
-	 * largest circle the face will hold — and never spills onto a neighbour at any angle.
+	 * largest circle the face will hold – and never spills onto a neighbour at any angle.
 	 */
 	private static void drawFaceNumbers(DrawContext context, RollShow show, Quat orientation,
 			Vec3[] normals, float centerX, float centerY, float size, float alpha, int outcomeColor,
@@ -363,7 +363,7 @@ public final class DiceOverlay {
 	 * <p>By player when the line said who threw it: the same colour, from the same uuid, by the same
 	 * arithmetic as Voice Subtitles gives that person's speech. Somebody who talks in pale green
 	 * throws pale green dice, and on a square with a dozen people rolling that is worth more than any
-	 * heading. Failing that — a server that tags nothing, or a version too old to carry the tag — the
+	 * heading. Failing that – a server that tags nothing, or a version too old to carry the tag – the
 	 * plain two colours, yours and theirs.
 	 */
 	private static int bodyColor(DiceRoll roll, DiceConfig config) {
@@ -394,7 +394,7 @@ public final class DiceOverlay {
 	 *
 	 * <p>Drawn because there is nothing else to see: the game's own cursor is captured and hidden
 	 * while playing, and a drag with no pointer is a die that appears to wander. It leads the die
-	 * rather than sitting under it — the gap between the two is the drag, and watching the die chase
+	 * rather than sitting under it – the gap between the two is the drag, and watching the die chase
 	 * it is what makes the throw feel like a throw.
 	 */
 	private static void pointer(DrawContext context, float x, float y, float alpha) {
@@ -450,7 +450,7 @@ public final class DiceOverlay {
 			return;
 		}
 
-		// The verdict waits for the die to have finished moving — landed, and walked back to the
+		// The verdict waits for the die to have finished moving – landed, and walked back to the
 		// middle if that is what it does. Announcing the result and then sliding it across the screen
 		// underneath itself is the one thing worse than announcing it late.
 		if (!show.isSettled(now)) {
@@ -490,7 +490,7 @@ public final class DiceOverlay {
 	 * The line above the die: who is rolling and what for.
 	 *
 	 * <p>Written {@code Name: what for} when both are known, and as whichever one there is otherwise
-	 * — a server that prints no name still gets a heading, and a roll with no stated reason still
+	 * – a server that prints no name still gets a heading, and a roll with no stated reason still
 	 * says whose it is.
 	 */
 	@Nullable
@@ -509,8 +509,8 @@ public final class DiceOverlay {
 	/**
 	 * Centred text with a dark halo, readable over a bright die and over a bright world alike.
 	 *
-	 * <p>Four offsets rather than the eight of a full ring. Each one is a line of text redrawn — every
-	 * letter of it built and turned into vertices again — and on a font whose strokes are upright and
+	 * <p>Four offsets rather than the eight of a full ring. Each one is a line of text redrawn – every
+	 * letter of it built and turned into vertices again – and on a font whose strokes are upright and
 	 * a pixel wide, the four corners of the ring land on top of what the other four already covered.
 	 * Halving the text of every frame for nothing anyone can point at is worth doing.
 	 */

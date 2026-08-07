@@ -7,8 +7,8 @@ import net.minecraft.client.gui.DrawContext;
  * The dots on a six sided die.
  *
  * <p>An ordinary die does not have numerals on it, and a d6 that does looks like a prop from a board
- * game rather than a die. Drawn the same way the numerals are — in the plane of the face, through a
- * {@link Digits.Surface} — so they lean and foreshorten with it.
+ * game rather than a die. Drawn the same way the numerals are – in the plane of the face, through a
+ * {@link Digits.Surface} – so they lean and foreshorten with it.
  *
  * <p>Coordinates here are in half-faces: the centre of the face is the origin and its edges are at
  * ±1, which is what makes the classic three-by-three arrangement fall out as ±{@link #OFFSET}.

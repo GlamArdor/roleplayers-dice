@@ -16,7 +16,7 @@ import java.util.Random;
  *
  * <p>Two promises are kept here, and they are the ones that make hiding a chat line safe at all.
  * Every held message is printed exactly once, in the order it arrived, whatever happens to the
- * animation — clicked, skipped, timed out, interrupted by a disconnect. And nothing waits forever:
+ * animation – clicked, skipped, timed out, interrupted by a disconnect. And nothing waits forever:
  * a roll that cannot be shown is not queued, it is released on the spot.
  */
 public final class RollDirector {
@@ -102,7 +102,7 @@ public final class RollDirector {
 	 * The left button going down or coming up.
 	 *
 	 * <p>Down on a waiting die takes hold of it rather than throwing it: the mouse comes off the
-	 * camera, the pointer appears, and the die follows. Up throws it the way the hand was going — or,
+	 * camera, the pointer appears, and the die follows. Up throws it the way the hand was going – or,
 	 * if the hand did not go anywhere, throws it exactly as a plain click always did.
 	 *
 	 * <p>Safe to call more than once for the same press. Both the mouse hook and the attack key watch
@@ -151,7 +151,7 @@ public final class RollDirector {
 	 * Whether the mouse hook is live on this version.
 	 *
 	 * <p>Asked because the two routes to the button cannot both be trusted at once. Where the hook
-	 * applies it swallows the press, which means the attack key never registers as held — so the key
+	 * applies it swallows the press, which means the attack key never registers as held – so the key
 	 * looks released the whole time a die is being dragged, and watching it would drop the die a
 	 * twentieth of a second after picking it up. Where the hook does not apply, the key is all there
 	 * is.
@@ -172,8 +172,8 @@ public final class RollDirector {
 	/**
 	 * The same click, noticed through the attack key instead of the mouse.
 	 *
-	 * <p>The way in on versions where the mouse hook cannot apply. It cannot swallow the click —
-	 * by the time a key binding has registered, the swing is already on its way — but it does mean
+	 * <p>The way in on versions where the mouse hook cannot apply. It cannot swallow the click –
+	 * by the time a key binding has registered, the swing is already on its way – but it does mean
 	 * the die is still thrown by clicking rather than only by running out of patience.
 	 *
 	 * <p>Ignored when the mouse hook has just handled the same press, which is what keeps one click
@@ -197,8 +197,8 @@ public final class RollDirector {
 	/**
 	 * Calls the whole thing off: the die goes now and every line it was holding is printed at once.
 	 *
-	 * <p>For escape and for taking damage. Both mean the same thing — whatever is happening is more
-	 * urgent than an animation — so both end it the same way, with the result in the chat where it
+	 * <p>For escape and for taking damage. Both mean the same thing – whatever is happening is more
+	 * urgent than an animation – so both end it the same way, with the result in the chat where it
 	 * would have been anyway.
 	 *
 	 * @return true when there was something to dismiss
@@ -270,7 +270,7 @@ public final class RollDirector {
 	/**
 	 * Throws a die that answers to nothing, for the settings screen.
 	 *
-	 * <p>Nothing is held back and nothing is printed afterwards — it exists so the sliders can be
+	 * <p>Nothing is held back and nothing is printed afterwards – it exists so the sliders can be
 	 * set against the thing they describe instead of against a memory of it.
 	 */
 	public static void demo() {

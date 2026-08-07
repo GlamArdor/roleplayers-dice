@@ -17,7 +17,7 @@ import java.util.Random;
  * rectangles are what the game is handed, and it builds an object for each one and turns each into
  * vertices. The comparisons are what those rectangles cost the game on top of that: from 1.21.6 it
  * places each new one by testing it against the ones already there, so rectangles that do not
- * overlap — which is every rectangle of a tiled picture — cost the square of their number unless
+ * overlap – which is every rectangle of a tiled picture – cost the square of their number unless
  * something is done about it.
  *
  * <pre>

@@ -6,7 +6,7 @@ import com.glamardor.roleplayersdice.config.DiceConfig;
  * The die in hand: held under the pointer, dragged, and let go.
  *
  * <p>Throwing by snapping the view was the first attempt and it was wrong on both counts. There was
- * nothing to feel — the die simply went, while the hand was still moving — and everyone else on the
+ * nothing to feel – the die simply went, while the hand was still moving – and everyone else on the
  * server watched a player jerk their head at nothing. Holding the button instead takes the mouse off
  * the camera entirely: the view is frozen, the pointer appears, and the die comes along behind it.
  * Let go and it goes where the hand was going, as hard as the hand was going.
@@ -85,7 +85,7 @@ public final class DiceGrab {
 	 * Told once a frame where the die actually is and how much screen there actually is.
 	 *
 	 * <p>Everything here is worked out from those four numbers rather than from the middle of the
-	 * window, and that is not a nicety. The die does not live in the middle — it is nudged by its own
+	 * window, and that is not a nicety. The die does not live in the middle – it is nudged by its own
 	 * offsets, and at a large gui scale it is half the height of the screen all by itself. Measuring
 	 * from the middle gave a box that was too high by however far the die had been nudged: it hung
 	 * off the top of the screen and stopped dead well short of the bottom.
@@ -137,7 +137,7 @@ public final class DiceGrab {
 	/**
 	 * The mouse moved while the die was held.
 	 *
-	 * @return true when the view should not turn — which is whenever a die is in hand
+	 * @return true when the view should not turn – which is whenever a die is in hand
 	 */
 	public static boolean steer(double lookX, double lookY) {
 		if (!holding) {
@@ -195,7 +195,7 @@ public final class DiceGrab {
 	 * that gives it its weight and needs no measuring of its own: a hand moving fast leaves a long gap
 	 * and the die goes right over, a hand creeping along leaves none and it stays upright. Put through
 	 * a spring rather than used as it stands, so that letting the die catch up does not simply
-	 * straighten it — it comes back past upright and settles, which is the part that reads as mass.
+	 * straighten it – it comes back past upright and settles, which is the part that reads as mass.
 	 */
 	private static void tilt(float seconds) {
 		float wantX = restX(rawX) - dieX;
@@ -219,7 +219,7 @@ public final class DiceGrab {
 	/**
 	 * Lets go.
 	 *
-	 * <p>A tap — barely moved, barely held — is not a throw at all; it is the ordinary click, and the
+	 * <p>A tap – barely moved, barely held – is not a throw at all; it is the ordinary click, and the
 	 * die goes as it always did. Anything more is a throw, and how hard the hand was moving at the
 	 * moment of release becomes how far the die goes over.
 	 */
@@ -260,8 +260,8 @@ public final class DiceGrab {
 	 * How far the die itself may go: to every edge of the screen, and not over one.
 	 *
 	 * <p>The only rule left, and it is worked out on both sides separately because the die is not in
-	 * the middle of anything. There were cleverer rules — a box narrow enough for the verdict to be
-	 * centred under the die wherever it stopped, a soft squeeze towards that box — and both amounted
+	 * the middle of anything. There were cleverer rules – a box narrow enough for the verdict to be
+	 * centred under the die wherever it stopped, a soft squeeze towards that box – and both amounted
 	 * to a cage the player could feel and had not asked for. If a verdict ends up near the edge of
 	 * the screen, it is printed near the edge of the screen.
 	 */

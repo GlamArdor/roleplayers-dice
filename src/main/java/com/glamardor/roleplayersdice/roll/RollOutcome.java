@@ -44,8 +44,8 @@ public enum RollOutcome {
 	/**
 	 * Reads a result the way the settings say to read it.
 	 *
-	 * <p>The two critical rules are checked first and in that order, because a one on a d1 — which
-	 * the server does print, and the screenshot this was written against has one — is the whole
+	 * <p>The two critical rules are checked first and in that order, because a one on a d1 – which
+	 * the server does print, and the screenshot this was written against has one – is the whole
 	 * range and a triumph, not a fumble.
 	 *
 	 * <p>A roll above its own maximum is not impossible either: servers add bonuses to the number

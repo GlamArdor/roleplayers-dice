@@ -10,12 +10,12 @@ import java.util.UUID;
  *
  * @param roll    the number the server rolled
  * @param max     the size of the die it printed beside it
- * @param roller  who threw it, as the server named them — may be blank
- * @param flavor  what the roll was for, taken from the command that asked for it — may be blank
+ * @param roller  who threw it, as the server named them – may be blank
+ * @param flavor  what the roll was for, taken from the command that asked for it – may be blank
  * @param message the chat line being held back, or {@code null} when it was let through as usual
  * @param own     whether this is the player's own roll rather than somebody else's
  * @param demo    a die thrown by the settings screen, which throws itself and answers to nothing
- * @param player  who threw it, as the game knows them — null when the line carried no tag to say
+ * @param player  who threw it, as the game knows them – null when the line carried no tag to say
  */
 public record DiceRoll(int roll, int max, String roller, String flavor, @Nullable Text message,
 		boolean own, boolean demo, @Nullable UUID player) {

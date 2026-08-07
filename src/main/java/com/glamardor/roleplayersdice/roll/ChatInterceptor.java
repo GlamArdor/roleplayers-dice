@@ -15,8 +15,8 @@ import java.util.regex.Matcher;
  * <p>The server prints the number the instant it is rolled, which is the one thing that cannot
  * happen: a die that spends two seconds pretending not to know its answer is worth nothing if the
  * answer is already sitting in the chat window behind it. So the line is taken out of the chat as
- * it arrives, kept, and put back — unchanged, in its own colours, with its hover text and its
- * clickable bits intact — when the die has stopped turning.
+ * it arrives, kept, and put back – unchanged, in its own colours, with its hover text and its
+ * clickable bits intact – when the die has stopped turning.
  *
  * <p>Both kinds of message are watched, because a server can print a roll either way: signed player
  * chat when it goes through the chat channel, and a plain system line when a plugin formats it,
@@ -94,7 +94,7 @@ public final class ChatInterceptor {
 	 * <li>Your own roll, where the command said what it was for. The line ends in exactly those
 	 *     words, so what comes before them is the name, exactly as the server writes it.</li>
 	 * <li>Somebody else's roll on a server that tags its messages. Roleplay plugins habitually
-	 *     attach a show_entity hover to the name — the tooltip you get pointing at it — and that
+	 *     attach a show_entity hover to the name – the tooltip you get pointing at it – and that
 	 *     hover carries a uuid, so the name can be read out of the player list and taken off the
 	 *     front of the line, leaving the skill.</li>
 	 * <li>Neither. Then the whole prefix is treated as the name, because a name with the skill stuck

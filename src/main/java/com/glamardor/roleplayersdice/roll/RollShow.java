@@ -30,7 +30,7 @@ public final class RollShow {
 	 * The fidgeting of a die nobody has thrown yet: a hop every so often, and a shiver throughout.
 	 *
 	 * <p>A die that only drifts reads as a picture of a die. One that hops reads as a thing sitting
-	 * there waiting to be picked up, and — the point of it — as a thing asking to be clicked. The
+	 * there waiting to be picked up, and – the point of it – as a thing asking to be clicked. The
 	 * first hop is held back until the die has finished arriving, or the arrival and the hop happen
 	 * at once and neither is legible.
 	 */
@@ -47,7 +47,7 @@ public final class RollShow {
 	 *
 	 * <p>Two rotations, because one of them alone only half reads. The tip turns the die about the line
 	 * at right angles to the drag, so the leading side goes away from the camera and the trailing side
-	 * comes into view — that is the one that works in every direction, up and down included. The bank
+	 * comes into view – that is the one that works in every direction, up and down included. The bank
 	 * is the tower-of-Pisa lean, and only sideways movement has one; without it a die hauled across the
 	 * screen turns like a door instead of leaning like something heavy.
 	 */
@@ -60,14 +60,14 @@ public final class RollShow {
 	/**
 	 * Where a thrown die comes to rest, and when it gives the middle of the screen back.
 	 *
-	 * <p>It lands where it was thrown. Pulling it back to the middle in mid-air — which is what this
-	 * did first — undoes the throw: aim away from the centre and the die swims back like something on
+	 * <p>It lands where it was thrown. Pulling it back to the middle in mid-air – which is what this
+	 * did first – undoes the throw: aim away from the centre and the die swims back like something on
 	 * elastic, and the direction the hand chose turns out to have meant nothing. So it travels out,
 	 * settles before it lands, and stays put long enough for the number to be read. Only then does it
 	 * walk back to the middle, unhurried, as a separate movement that reads as tidying up rather than
 	 * as a magnet.
 	 *
-	 * <p>There was briefly a second way — the die simply stayed where it landed — and it was dropped.
+	 * <p>There was briefly a second way – the die simply stayed where it landed – and it was dropped.
 	 * Everything that has to be read then has to be read out there too, and every one of the rules
 	 * that made that work turned into a cage around where the die was allowed to go.
 	 */
@@ -186,9 +186,9 @@ public final class RollShow {
 	 * Puts numbers on the faces.
 	 *
 	 * <p>A die whose faces read 1 to 20 is a die; a die whose faces are twenty random numbers is a
-	 * prop. So when the range fits the solid, it gets the real thing — every number once, shuffled,
-	 * the way an actual d20 has them in no particular order. When it does not fit — a roll out of
-	 * a hundred, or out of ten thousand — the faces get plausible numbers from the same range,
+	 * prop. So when the range fits the solid, it gets the real thing – every number once, shuffled,
+	 * the way an actual d20 has them in no particular order. When it does not fit – a roll out of
+	 * a hundred, or out of ten thousand – the faces get plausible numbers from the same range,
 	 * because the alternative is twenty faces that all say the same thing.
 	 */
 	private int[] layOutFaces(Random random) {
@@ -207,7 +207,7 @@ public final class RollShow {
 				}
 			}
 		} else {
-			// Fewer numbers than faces, so some must repeat — a roll out of three on a twenty sided
+			// Fewer numbers than faces, so some must repeat – a roll out of three on a twenty sided
 			// body. Repeat them as evenly as the die allows rather than at random, or one number ends
 			// up on half the faces and the die looks broken instead of merely odd.
 			for (int i = 0; i < faces; i++) {
@@ -227,7 +227,7 @@ public final class RollShow {
 	 *
 	 * <p>By swapping, not by writing over. Writing over was the first way and it was wrong twice at
 	 * once: the number that used to be on that face vanished from the die, and the number rolled
-	 * appeared on it a second time — so a d20 could quite easily land on a seventeen while carrying
+	 * appeared on it a second time – so a d20 could quite easily land on a seventeen while carrying
 	 * another seventeen two faces along, which is exactly the sort of thing that gets noticed.
 	 */
 	private void putWinnerOnTarget() {
@@ -275,8 +275,8 @@ public final class RollShow {
 	 *
 	 * <p>One height for the whole die, worked out from the widest number it carries, because that is
 	 * what a real die looks like: the numerals are one size, and a two-digit number is wider than a
-	 * one-digit number rather than shorter. Sizing each face on its own — which is what this did at
-	 * first — made a 6 visibly smaller than a 1, since the 6 has to leave room for the bar under it.
+	 * one-digit number rather than shorter. Sizing each face on its own – which is what this did at
+	 * first – made a 6 visibly smaller than a 1, since the 6 has to leave room for the bar under it.
 	 */
 	public float numberHeight() {
 		return numberHeight;
@@ -298,7 +298,7 @@ public final class RollShow {
 		float diagonal = (float) Math.sqrt(1.0f + widest * widest);
 		float height = 2.0f * solid.inradius(0) * NUMBER_FILL / diagonal;
 		// The bar under a 6 or a 9 hangs below the glyph box, so if this die has one, every numeral
-		// on it gives up the same room — otherwise they would not match.
+		// on it gives up the same room – otherwise they would not match.
 		return underlined ? height * 0.86f : height;
 	}
 
@@ -314,7 +314,7 @@ public final class RollShow {
 	 * Whether this roll is somebody else's, shown small and out of the way.
 	 *
 	 * <p>A stranger's roll taking over the middle of the screen and dimming the world is rude in the
-	 * middle of a scene somebody else is playing out — and it is not even yours to throw. Small, in
+	 * middle of a scene somebody else is playing out – and it is not even yours to throw. Small, in
 	 * the corner, thrown by itself, with the world left alone: enough to see that it happened and
 	 * what came up.
 	 */
@@ -338,12 +338,12 @@ public final class RollShow {
 				long waited = now - createdAt;
 				// A preview has nobody to click it: it is being watched from inside a menu, where
 				// the click belongs to the widget under the cursor. Neither has somebody else's roll
-				// shown small in the corner — it is not yours to throw, so it throws itself.
+				// shown small in the corner – it is not yours to throw, so it throws itself.
 				boolean itself = config.autoRoll || roll.demo() || compact();
 				long delay = compact() ? 300L : Math.max(400, config.autoRollDelayMs);
 				if (held) {
 					// The clock stops while the die is in hand. A die that fell out of somebody's grip
-					// because their patience ran out is absurd — they are holding it, that is not
+					// because their patience ran out is absurd – they are holding it, that is not
 					// waiting. It cannot be held for ever, though: the chat line is still being kept
 					// back, so a hand that never lets go is given the same answer as one that never
 					// clicked, just much later.
@@ -402,7 +402,7 @@ public final class RollShow {
 
 	/**
 	 * Where the hand has dragged the die to, as an offset from where it sits at rest, and how far it is
-	 * leaning over as it goes — in pixels of lag, turned into an angle by {@link #lean()}.
+	 * leaning over as it goes – in pixels of lag, turned into an angle by {@link #lean()}.
 	 */
 	public void hold(float x, float y, float leanX, float leanY) {
 		if (!held) {
@@ -422,8 +422,8 @@ public final class RollShow {
 	/**
 	 * Let go of, and thrown.
 	 *
-	 * <p>The axis is at right angles to the drag, in the plane of the screen — pull sideways and the
-	 * die rolls over sideways, pull up and it goes over the top — with a little of the viewing axis
+	 * <p>The axis is at right angles to the drag, in the plane of the screen – pull sideways and the
+	 * die rolls over sideways, pull up and it goes over the top – with a little of the viewing axis
 	 * mixed in so it corkscrews rather than turning like a wheel. How fast the hand was going becomes
 	 * how many times it goes over, and where the hand let go becomes where it starts from: the die
 	 * carries on that way for a moment before it comes back to the middle, the way a thrown thing
@@ -470,7 +470,7 @@ public final class RollShow {
 	private void throwNow(long now) {
 		// Where the tumble picks up from. Every throw used to start from the pose the die was dealt at
 		// the beginning, which after a few seconds of drifting is most of a turn away from where the die
-		// visibly is — so the first frame of every throw was a jump. Cheap to keep, and it means a die
+		// visibly is – so the first frame of every throw was a jump. Cheap to keep, and it means a die
 		// let go mid-lean carries that lean into the first turn instead of snapping upright.
 		spinFrom = orientation(now);
 		held = false;
@@ -541,7 +541,7 @@ public final class RollShow {
 	 * When the die has finished moving for good.
 	 *
 	 * <p>Which is not when it lands. A die thrown to one side lands there, sits while its number is
-	 * read, and only then walks back to the middle — and the verdict belongs after all of that. Words
+	 * read, and only then walks back to the middle – and the verdict belongs after all of that. Words
 	 * that appear and then slide across the screen underneath the thing they are about read as a
 	 * mistake, which is exactly what they were.
 	 */
@@ -635,10 +635,10 @@ public final class RollShow {
 	 * The tilt of a die being carried about, worked out from how far behind the hand it is.
 	 *
 	 * <p>Put on last, in front of everything else, so it is a lean as the camera sees it rather than a
-	 * lean about the die's own drifting axes — the same reason the shiver goes there. Which way is
+	 * lean about the die's own drifting axes – the same reason the shiver goes there. Which way is
 	 * which: the screen counts downwards and the die counts upwards, so a drag across the screen by
-	 * (x, y) is a movement across the die by (x, -y), and the line it tips about — at right angles to
-	 * that — comes out as (y, x). The throw chooses its axis the same way, which is why a die let go
+	 * (x, y) is a movement across the die by (x, -y), and the line it tips about – at right angles to
+	 * that – comes out as (y, x). The throw chooses its axis the same way, which is why a die let go
 	 * mid-lean carries straight on turning the way it was already going.
 	 */
 	private Quat lean() {
