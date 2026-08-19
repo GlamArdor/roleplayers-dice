@@ -53,6 +53,9 @@ public final class DiceOverlay {
 	/** Distance between two rows of a wrapped heading, in gui pixels. */
 	private static final int ROW_HEIGHT = 10;
 
+	/** How close to the top of the screen a row of the heading may come. */
+	private static final int TOP_MARGIN = 2;
+
 	private static boolean drawn;
 
 	private DiceOverlay() {
@@ -442,11 +445,21 @@ public final class DiceOverlay {
 					: (roll.own() ? 0xFFE7DCC4 : Raster.mix(config.bodyColorOf(false), 0xFFFFFFFF, 0.35f));
 			int screen = client.getWindow().getScaledWidth();
 			int room = Math.max(80, Math.round(screen * config.textWidthPercent / 100.0f));
-			List<OrderedText> rows = wrapped(font, heading, room, config.textMaxRows);
 			// The bottom row keeps the place the single line used to have, and the rest of them grow
 			// upwards from it: the gap between the words and the die is what the eye reads them by,
 			// and it should not depend on how much somebody typed.
-			int y = Math.round(centerY - size * 1.35f - 22.0f) - (rows.size() - 1) * ROW_HEIGHT;
+			int bottomRow = Math.round(centerY - size * 1.35f - 22.0f);
+			// Growing upwards is only worth anything while there is anything up there. A big die, or
+			// one moved towards the top of the screen, leaves room for fewer rows than the setting
+			// allows, and the rows that do not fit would be drawn off the top edge and lost – so the
+			// text is cut to what the space can actually hold before it is wrapped, and ends in the
+			// ellipsis that says so.
+			int fits = (bottomRow - TOP_MARGIN) / ROW_HEIGHT + 1;
+			int allowed = Math.max(1, Math.min(config.textMaxRows, fits));
+			List<OrderedText> rows = wrapped(font, heading, room, allowed);
+			// And the one row nothing can be done about – a die at the very top of the screen – sits
+			// against the edge rather than above it.
+			int y = Math.max(TOP_MARGIN, bottomRow - (rows.size() - 1) * ROW_HEIGHT);
 			for (OrderedText row : rows) {
 				outlined(context, font, row, middle, y, Raster.withAlpha(color, alpha * 0.95f), alpha);
 				y += ROW_HEIGHT;
