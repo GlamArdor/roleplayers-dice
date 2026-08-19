@@ -11,8 +11,11 @@ import com.glamardor.roleplayersdice.roll.RollShow;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * The die on screen.
@@ -38,11 +41,17 @@ public final class DiceOverlay {
 	/** How much of the circle inside a face a number is allowed to fill. */
 	private static final float NUMBER_FILL = 0.94f;
 
+	/** What a heading that did not fit ends with. */
+	private static final String ELLIPSIS = "…";
+
 	/** Unrolled bone, before the result colours it. */
 	private static final int BONE = 0xFFE9E2CE;
 	private static final int ENGRAVING = 0xFF3A3327;
 	private static final int EDGE = 0xFFFFF6DF;
 	private static final int SHADOW_TEXT = 0xFF120F0A;
+
+	/** Distance between two rows of a wrapped heading, in gui pixels. */
+	private static final int ROW_HEIGHT = 10;
 
 	private static boolean drawn;
 
@@ -426,13 +435,22 @@ public final class DiceOverlay {
 
 		Text heading = heading(roll, config);
 		if (heading != null) {
-			int y = Math.round(centerY - size * 1.35f - 22.0f);
 			// Somebody else's throw is titled in the colour their die is, so the name and the thing
 			// on screen agree about whose roll this is.
 			int color = byPlayer(roll, config)
 					? Raster.mix(PlayerColors.of(roll.player()), 0xFFFFFFFF, 0.25f)
 					: (roll.own() ? 0xFFE7DCC4 : Raster.mix(config.bodyColorOf(false), 0xFFFFFFFF, 0.35f));
-			outlined(context, font, heading, middle, y, Raster.withAlpha(color, alpha * 0.95f), alpha);
+			int screen = client.getWindow().getScaledWidth();
+			int room = Math.max(80, Math.round(screen * config.textWidthPercent / 100.0f));
+			List<OrderedText> rows = wrapped(font, heading, room, config.textMaxRows);
+			// The bottom row keeps the place the single line used to have, and the rest of them grow
+			// upwards from it: the gap between the words and the die is what the eye reads them by,
+			// and it should not depend on how much somebody typed.
+			int y = Math.round(centerY - size * 1.35f - 22.0f) - (rows.size() - 1) * ROW_HEIGHT;
+			for (OrderedText row : rows) {
+				outlined(context, font, row, middle, y, Raster.withAlpha(color, alpha * 0.95f), alpha);
+				y += ROW_HEIGHT;
+			}
 		}
 
 		if (show.isWaiting()) {
@@ -507,6 +525,26 @@ public final class DiceOverlay {
 	}
 
 	/**
+	 * The heading broken into rows that fit, with what will not fit cut off.
+	 *
+	 * <p>Trimmed before it is wrapped rather than after: cutting rows off the bottom of a wrapped
+	 * block leaves a sentence that simply stops, while trimming the text first ends it with the
+	 * ellipsis that says there was more. The room to trim to is only an estimate – wrapping loses a
+	 * little of every row at the word it breaks on – so the row count is still capped afterwards.
+	 */
+	private static List<OrderedText> wrapped(TextRenderer font, Text heading, int room, int maxRows) {
+		Text text = heading;
+		String plain = heading.getString();
+		int budget = room * maxRows;
+		if (font.getWidth(plain) > budget) {
+			text = Text.literal(font.trimToWidth(plain, Math.max(1, budget - font.getWidth(ELLIPSIS)))
+					+ ELLIPSIS);
+		}
+		List<OrderedText> rows = Labels.wrap(font, text, room);
+		return rows.size() > maxRows ? rows.subList(0, maxRows) : rows;
+	}
+
+	/**
 	 * Centred text with a dark halo, readable over a bright die and over a bright world alike.
 	 *
 	 * <p>Four offsets rather than the eight of a full ring. Each one is a line of text redrawn – every
@@ -516,17 +554,36 @@ public final class DiceOverlay {
 	 */
 	private static void outlined(DrawContext context, TextRenderer font, Text text, int centerX,
 			int y, int color, float alpha) {
-		int width = font.getWidth(text);
-		// Kept on the screen: the small die sits against the right edge and its heading is as long as
-		// whatever the server chose to call the person throwing it.
-		int screen = MinecraftClient.getInstance().getWindow().getScaledWidth();
-		int x = Math.max(2, Math.min(centerX - width / 2, screen - width - 2));
+		int x = centred(font.getWidth(text), centerX);
 		int halo = Raster.withAlpha(SHADOW_TEXT, alpha * 0.8f);
 		Labels.draw(context, font, text, x - 1, y, halo, false);
 		Labels.draw(context, font, text, x + 1, y, halo, false);
 		Labels.draw(context, font, text, x, y - 1, halo, false);
 		Labels.draw(context, font, text, x, y + 1, halo, false);
 		Labels.draw(context, font, text, x, y, color, false);
+	}
+
+	/** The same, for one row of a wrapped line. Each row is centred on its own, as a title is. */
+	private static void outlined(DrawContext context, TextRenderer font, OrderedText row, int centerX,
+			int y, int color, float alpha) {
+		int x = centred(font.getWidth(row), centerX);
+		int halo = Raster.withAlpha(SHADOW_TEXT, alpha * 0.8f);
+		Labels.draw(context, font, row, x - 1, y, halo, false);
+		Labels.draw(context, font, row, x + 1, y, halo, false);
+		Labels.draw(context, font, row, x, y - 1, halo, false);
+		Labels.draw(context, font, row, x, y + 1, halo, false);
+		Labels.draw(context, font, row, x, y, color, false);
+	}
+
+	/**
+	 * Where a line of that width starts if it is to sit under the die and stay on the screen.
+	 *
+	 * <p>The small die sits against the right edge, and its heading is as long as whatever the
+	 * server chose to call the person throwing it.
+	 */
+	private static int centred(int width, int centerX) {
+		int screen = MinecraftClient.getInstance().getWindow().getScaledWidth();
+		return Math.max(2, Math.min(centerX - width / 2, screen - width - 2));
 	}
 
 	// ── Odds and ends ────────────────────────────────────────────────────────

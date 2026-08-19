@@ -111,6 +111,10 @@
 	"roleplayersdice.option.flavor_text.tooltip": "То, что вы написали после числа, или то, что сервер напечатал перед ним.",
 	"roleplayersdice.option.roller_text": "Показывать имя бросающего",
 	"roleplayersdice.option.roller_text.tooltip": "Имя, которое сервер напечатал перед броском, показывается над кубиком.",
+	"roleplayersdice.option.text_width": "Ширина надписи",
+	"roleplayersdice.option.text_width.tooltip": "Какую часть экрана занимает строка над кубиком, прежде чем перенестись на следующую.",
+	"roleplayersdice.option.text_rows": "Строк в надписи",
+	"roleplayersdice.option.text_rows.tooltip": "Сколько строк может занять надпись. Всё, что не влезло, обрезается многоточием.",
 	"roleplayersdice.option.hint": "Показывать подсказку",
 	"roleplayersdice.option.hint.tooltip": "Строка о том, что надо нажать.",
 
