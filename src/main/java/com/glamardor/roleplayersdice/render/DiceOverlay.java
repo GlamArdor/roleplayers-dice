@@ -449,17 +449,22 @@ public final class DiceOverlay {
 			// upwards from it: the gap between the words and the die is what the eye reads them by,
 			// and it should not depend on how much somebody typed.
 			int bottomRow = Math.round(centerY - size * 1.35f - 22.0f);
-			// Growing upwards is only worth anything while there is anything up there. A big die, or
-			// one moved towards the top of the screen, leaves room for fewer rows than the setting
-			// allows, and the rows that do not fit would be drawn off the top edge and lost – so the
-			// text is cut to what the space can actually hold before it is wrapped, and ends in the
-			// ellipsis that says so.
-			int fits = (bottomRow - TOP_MARGIN) / ROW_HEIGHT + 1;
-			int allowed = Math.max(1, Math.min(config.textMaxRows, fits));
+			// How far the whole block may come down when the ceiling is what it runs into: onto the
+			// top of the die itself, which is worth some four more rows and reads perfectly well –
+			// the words carry their own dark halo, and a die is a flat pale shape behind them. Only
+			// ever as a last resort, though: the gap above the die is where the heading belongs.
+			int lowest = Math.round(centerY - size * 0.35f);
+			// Whatever the space cannot hold even then is cut, since a row drawn above the top edge
+			// is a row nobody reads.
+			int capacity = (lowest - TOP_MARGIN) / ROW_HEIGHT + 1;
+			int allowed = Math.max(1, Math.min(config.textMaxRows, capacity));
 			List<OrderedText> rows = wrapped(font, heading, room, allowed);
-			// And the one row nothing can be done about – a die at the very top of the screen – sits
-			// against the edge rather than above it.
-			int y = Math.max(TOP_MARGIN, bottomRow - (rows.size() - 1) * ROW_HEIGHT);
+			int top = bottomRow - (rows.size() - 1) * ROW_HEIGHT;
+			if (top < TOP_MARGIN) {
+				int slide = Math.min(TOP_MARGIN - top, Math.max(0, lowest - bottomRow));
+				top = Math.max(TOP_MARGIN, bottomRow + slide - (rows.size() - 1) * ROW_HEIGHT);
+			}
+			int y = top;
 			for (OrderedText row : rows) {
 				outlined(context, font, row, middle, y, Raster.withAlpha(color, alpha * 0.95f), alpha);
 				y += ROW_HEIGHT;
