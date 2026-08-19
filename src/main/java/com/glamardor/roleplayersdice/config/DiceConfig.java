@@ -249,6 +249,23 @@ public class DiceConfig {
 	public boolean showHint = true;
 
 	/**
+	 * How wide the line above the die may get, as a percentage of the screen.
+	 *
+	 * <p>Whatever the roll was for is typed by a person, and a person will type a paragraph. Written
+	 * as one line it ran off both edges of the screen and took the name with it; kept inside a box
+	 * this wide it wraps, and the words stay where they can be read.
+	 */
+	public int textWidthPercent = 55;
+
+	/**
+	 * How many rows that line may take before the rest is cut off with an ellipsis.
+	 *
+	 * <p>There has to be a limit: the die sits in the middle of the screen and the heading grows
+	 * upwards from it, so a long enough paragraph would climb straight out of the top.
+	 */
+	public int textMaxRows = 3;
+
+	/**
 	 * Size of the numbers engraved on the die, as a percentage.
 	 *
 	 * <p>Only the numbers: they are drawn as line work and can be any size at all, while the four
@@ -381,6 +398,8 @@ public class DiceConfig {
 		fadeOutMs = clamp(fadeOutMs, 0, 3000);
 		backgroundDim = clamp(backgroundDim, 0, 100);
 		numberScalePercent = clamp(numberScalePercent, 50, 250);
+		textWidthPercent = clamp(textWidthPercent, 20, 100);
+		textMaxRows = clamp(textMaxRows, 1, 8);
 		soundVolumePercent = clamp(soundVolumePercent, 0, 200);
 	}
 

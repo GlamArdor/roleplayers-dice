@@ -195,6 +195,10 @@ public class FallbackConfigScreen extends Screen {
 		presentation.add(toggle("roll_text", () -> config.showRollText, value -> config.showRollText = value));
 		presentation.add(toggle("flavor_text", () -> config.showFlavor, value -> config.showFlavor = value));
 		presentation.add(toggle("roller_text", () -> config.showRoller, value -> config.showRoller = value));
+		presentation.add(percentSlider("text_width", config.textWidthPercent, 20, 100,
+				value -> config.textWidthPercent = value));
+		presentation.add(intSlider("text_rows", config.textMaxRows, 1, 8,
+				value -> config.textMaxRows = value));
 		presentation.add(toggle("hint", () -> config.showHint, value -> config.showHint = value));
 		presentation.flush();
 

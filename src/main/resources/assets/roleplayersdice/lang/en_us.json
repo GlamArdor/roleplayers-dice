@@ -111,6 +111,10 @@
 	"roleplayersdice.option.flavor_text.tooltip": "Whatever you typed after the number, or what the server printed in front of it.",
 	"roleplayersdice.option.roller_text": "Show who is rolling",
 	"roleplayersdice.option.roller_text.tooltip": "The name the server printed in front of the roll, above the die.",
+	"roleplayersdice.option.text_width": "Width of the words",
+	"roleplayersdice.option.text_width.tooltip": "How much of the screen the line above the die may take before it wraps onto another row.",
+	"roleplayersdice.option.text_rows": "Rows of words",
+	"roleplayersdice.option.text_rows.tooltip": "How many rows that line may grow to. Anything past the last one is cut off with an ellipsis.",
 	"roleplayersdice.option.hint": "Show the prompt",
 	"roleplayersdice.option.hint.tooltip": "The line telling you to click.",
 

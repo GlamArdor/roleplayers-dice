@@ -3,9 +3,11 @@ package com.glamardor.roleplayersdice.render;
 import com.glamardor.roleplayersdice.RoleplayersDice;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 
 import java.lang.reflect.Method;
+import java.util.List;
 
 /**
  * Writes a line of the game's own text, on any version in the range.
@@ -22,17 +24,19 @@ import java.lang.reflect.Method;
  */
 public final class Labels {
 
-	private static final Method DRAW_TEXT = findDrawText();
+	private static final Method DRAW_TEXT = findDrawText(Text.class);
+	/** The same method for an already laid-out row, which is what wrapping hands back. */
+	private static final Method DRAW_ROW = findDrawText(OrderedText.class);
 
 	private Labels() {
 	}
 
-	private static Method findDrawText() {
+	private static Method findDrawText(Class<?> kind) {
 		for (Method method : DrawContext.class.getMethods()) {
 			Class<?>[] parameters = method.getParameterTypes();
 			if (parameters.length == 6
 					&& parameters[0] == TextRenderer.class
-					&& parameters[1] == Text.class
+					&& parameters[1] == kind
 					&& parameters[2] == int.class
 					&& parameters[3] == int.class
 					&& parameters[4] == int.class
@@ -47,13 +51,36 @@ public final class Labels {
 
 	public static void draw(DrawContext context, TextRenderer font, Text text, int x, int y,
 			int color, boolean shadow) {
-		if (DRAW_TEXT == null) {
+		draw(DRAW_TEXT, context, font, text, x, y, color, shadow);
+	}
+
+	public static void draw(DrawContext context, TextRenderer font, OrderedText row, int x, int y,
+			int color, boolean shadow) {
+		draw(DRAW_ROW, context, font, row, x, y, color, shadow);
+	}
+
+	private static void draw(Method method, DrawContext context, TextRenderer font, Object text,
+			int x, int y, int color, boolean shadow) {
+		if (method == null) {
 			return;
 		}
 		try {
-			DRAW_TEXT.invoke(context, font, text, x, y, color, shadow);
+			method.invoke(context, font, text, x, y, color, shadow);
 		} catch (Throwable error) {
 			RoleplayersDice.LOGGER.warn("could not draw a line of text", error);
 		}
+	}
+
+	/**
+	 * Breaks a line of text into rows no wider than {@code width}.
+	 *
+	 * <p>The game's own wrapping, so it breaks where a reader would expect it to and still cuts a
+	 * word that is wider than the whole box – which is exactly what a name typed by somebody having
+	 * fun with the keyboard is. Never returns nothing: empty text still owes the caller one row, or
+	 * the line above the die would silently vanish instead of being empty.
+	 */
+	public static List<OrderedText> wrap(TextRenderer font, Text text, int width) {
+		List<OrderedText> rows = font.wrapLines(text, Math.max(1, width));
+		return rows.isEmpty() ? List.of(text.asOrderedText()) : rows;
 	}
 }

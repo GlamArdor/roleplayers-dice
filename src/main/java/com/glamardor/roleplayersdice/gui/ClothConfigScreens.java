@@ -180,6 +180,11 @@ final class ClothConfigScreens {
 				value -> config.showFlavor = value));
 		presentation.addEntry(toggle(entries, "roller_text", config.showRoller, defaults.showRoller,
 				value -> config.showRoller = value));
+		presentation.addEntry(slider(entries, "text_width", config.textWidthPercent,
+				defaults.textWidthPercent, 20, 100, value -> config.textWidthPercent = value,
+				ClothConfigScreens::percent));
+		presentation.addEntry(slider(entries, "text_rows", config.textMaxRows, defaults.textMaxRows,
+				1, 8, value -> config.textMaxRows = value, value -> Text.literal(String.valueOf(value))));
 		presentation.addEntry(toggle(entries, "hint", config.showHint, defaults.showHint,
 				value -> config.showHint = value));
 
