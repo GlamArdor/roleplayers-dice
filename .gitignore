@@ -20,3 +20,6 @@ classes/
 
 # fabric
 run/
+
+# per-run logs of the 26.x build
+versions/*/*.log

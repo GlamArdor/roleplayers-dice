@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.glamardor.roleplayersdice.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatCommandMixin",
+		"GameMenuMixin",
+		"InGameHudMixin",
+		"LookMixin",
+		"MouseMixin",
+		"ScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

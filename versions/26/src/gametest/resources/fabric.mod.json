@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "roleplayersdice-test",
+	"version": "1.0.0",
+	"name": "Roleplayer's Dice tests",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.glamardor.roleplayersdice.test.DiceTestServer"
+		],
+		"fabric-client-gametest": [
+			"com.glamardor.roleplayersdice.test.DiceGameTest"
+		]
+	},
+	"depends": {
+		"roleplayersdice": "*"
+	}
+}

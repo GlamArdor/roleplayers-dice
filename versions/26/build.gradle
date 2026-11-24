@@ -1,0 +1,80 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+26.3"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		url = "https://api.modrinth.com/maven"
+		content { includeGroup "maven.modrinth" }
+	}
+	maven {
+		url = "https://maven.shedaniel.me/"
+		content { includeGroup "me.shedaniel.cloth" }
+	}
+}
+
+// src/gametest: a client game test that builds a world, feeds the chat a /dice line, throws the
+// die and takes screenshots (./gradlew runClientGameTest). Not part of the mod jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "roleplayersdice-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// -PextraMods=<folder> loads a whole modpack next to the mod in the game test (the run folder's own
+// mods directory is wiped before every run), to see the die survive in a real player's setup.
+if (project.hasProperty("extraMods")) {
+	loom {
+		runs {
+			configureEach {
+				vmArg "-Dfabric.addMods=" + project.property("extraMods").toString()
+			}
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Only ever touched from inside a try in the screen factory, so the jar runs
+	// perfectly well without it – and against whatever Cloth the player has.
+	compileOnly "maven.modrinth:cloth-config:${project.cloth_version}"
+	compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	// The colour type Cloth's colour field is declared with; the Modrinth artifact names no dependencies.
+	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+	gametestRuntimeOnly "maven.modrinth:cloth-config:${project.cloth_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_range", project.minecraft_range
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version, "minecraft_range": project.minecraft_range
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
