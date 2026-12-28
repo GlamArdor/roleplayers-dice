@@ -1,5 +1,7 @@
 # Roleplayer's Dice
 
+[![Support me on Boosty](https://img.shields.io/badge/Support_me-Boosty-F15F2C?logo=boosty&logoColor=white)](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=roleplayers-dice)
+
 A client side Fabric mod that turns a roll on a roleplay server into a scene out of Baldur's Gate 3. The server prints the result the instant it is asked for; the mod holds that line back, shows a die, waits for the click, spins it, stops it on the number that actually came up, spells out the verdict, and only then lets the line into the chat.
 
 One jar for **1.20.5 – 1.21.11**, fourteen versions of the game.
@@ -166,3 +168,9 @@ The jar comes out as `build/libs/roleplayers-dice-1.0.0+1.20.5-1.21.11.jar`. Fab
 ## Licence
 
 LGPL 3.0 or later.
+
+## Links
+
+This mod is free. If you like it, [support me on Boosty](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=roleplayers-dice): it helps me keep making new ones. My Figura avatars live there too.
+
+[Boosty](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=roleplayers-dice) · [Modrinth](https://modrinth.com/user/Glam_Ardor) · [GitHub](https://github.com/GlamArdor) · [Codeberg](https://codeberg.org/Glam_Ardor) · [Discord](https://discord.com/users/276416041188458499)
